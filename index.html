@@ -1,11 +1,1747 @@
- <!DOCTYPE html>
- <html lang="en">
- <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
- </head>
- <body>
-    <H1>Hello World</H1>
- </body>
- </html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="tc" content="#eef1f9">
+<title>برنامه کالستنیکس من</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2336dcff'/%3E%3Cstop offset='1' stop-color='%238b6bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='17' fill='url(%23g)'/%3E%3Cpath d='M35 8 16 36h12l-3 20 19-28H32z' fill='%23041218'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============ پراپرتی انیمیشنی ============ */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+/* ============ توکن‌ها ============ */
+:root{
+  --bg:#eef1f9;--bg2:#e7ecf8;--cd:#fff;--cd2:#f4f6fd;--cd3:#e9eefb;--tx:#0a1224;--mu:#56637e;
+  --ac:#00b7e8;--ac2:#7a5cff;--ac3:#ff4fa3;--on-ac:#021420;--acc:#0778a5;--ok:#0ea472;
+  --ln:#dde3f2;--ln2:#e9edf8;--navbg:rgba(238,241,249,.72);--rd:#e5484d;
+  --sh:0 1px 2px rgba(10,18,36,.06),0 16px 34px -22px rgba(10,18,36,.35);
+  --sh2:0 30px 60px -30px rgba(10,18,36,.5);
+  --glow:color-mix(in srgb,var(--ac) 50%,transparent);
+  --grad:linear-gradient(135deg,var(--ac),var(--ac2));
+  --r:20px;--r2:14px;--r3:12px;
+  --e:cubic-bezier(.2,.7,.3,1);--es:cubic-bezier(.34,1.56,.64,1);
+  --sp:clamp(13px,3.4vw,20px);
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#05070e;--bg2:#0a0e1c;--cd:#0d1322;--cd2:#121a2e;--cd3:#17203a;--tx:#edf2ff;--mu:#9db0d4;
+  --ac:#2fd6ff;--ac2:#8b6bff;--ac3:#ff5aa8;--on-ac:#02121c;--acc:#4cd6ff;--ok:#2ddba0;
+  --ln:rgba(148,172,230,.14);--ln2:rgba(148,172,230,.07);--navbg:rgba(5,7,14,.72);--rd:#ff6b70;
+  --sh:0 1px 2px rgba(0,0,0,.6),0 20px 44px -24px rgba(0,0,0,.8);
+  --sh2:0 30px 64px -26px rgba(0,0,0,.9);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#05070e;--bg2:#0a0e1c;--cd:#0d1322;--cd2:#121a2e;--cd3:#17203a;--tx:#edf2ff;--mu:#9db0d4;
+  --ac:#2fd6ff;--ac2:#8b6bff;--ac3:#ff5aa8;--on-ac:#02121c;--acc:#4cd6ff;--ok:#2ddba0;
+  --ln:rgba(148,172,230,.14);--ln2:rgba(148,172,230,.07);--navbg:rgba(5,7,14,.72);--rd:#ff6b70;
+  --sh:0 1px 2px rgba(0,0,0,.6),0 20px 44px -24px rgba(0,0,0,.8);
+  --sh2:0 30px 64px -26px rgba(0,0,0,.9);
+  color-scheme:dark;
+}
+/* ============ پالت‌های رنگی ============ */
+:root[data-pal="neon"]{--ac:#00b869;--ac2:#6fae00;--ac3:#0090c8;--acc:#008a4e}
+@media(prefers-color-scheme:dark){:root[data-pal="neon"]:not([data-theme="light"]){--ac:#4dff88;--ac2:#b6ff3d;--ac3:#37e6c0;--acc:#72ffa8}}
+:root[data-pal="neon"][data-theme="dark"]{--ac:#4dff88;--ac2:#b6ff3d;--ac3:#37e6c0;--acc:#72ffa8}
+:root[data-pal="fire"]{--ac:#e8590c;--ac2:#e03131;--ac3:#f08c00;--acc:#c2410c}
+@media(prefers-color-scheme:dark){:root[data-pal="fire"]:not([data-theme="light"]){--ac:#ff9f1a;--ac2:#ff5d6d;--ac3:#ffd166;--acc:#ffb347}}
+:root[data-pal="fire"][data-theme="dark"]{--ac:#ff9f1a;--ac2:#ff5d6d;--ac3:#ffd166;--acc:#ffb347}
+:root[data-pal="candy"]{--ac:#e649be;--ac2:#7048e8;--ac3:#f59f00;--acc:#a61e8c}
+@media(prefers-color-scheme:dark){:root[data-pal="candy"]:not([data-theme="light"]){--ac:#ff6bd6;--ac2:#a78bfa;--ac3:#ffd166;--acc:#ff9ade}}
+:root[data-pal="candy"][data-theme="dark"]{--ac:#ff6bd6;--ac2:#a78bfa;--ac3:#ffd166;--acc:#ff9ade}
+/* گذار نرم رنگ‌ها هنگام تغییر تم */
+html.theming,html.theming *,html.theming *::before,html.theming *::after{
+  transition:background-color .38s ease,color .38s ease,border-color .38s ease,box-shadow .38s ease,stroke .38s ease,fill .38s ease;
+}
+/* ============ پایه ============ */
+html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px));scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+::selection{background:color-mix(in srgb,var(--ac) 35%,transparent);color:var(--tx)}
+html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ac2) 45%,var(--ln)) transparent}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--ac),var(--ac2));border-radius:99px;border:3px solid var(--bg)}
+body{
+  margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;
+  line-height:1.7;font-size:15.5px;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:calc(142px + env(safe-area-inset-bottom,0px));
+  min-height:100vh;
+}
+body.lock{overflow:hidden}
+html{scroll-padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+button,input{font:inherit}
+button{-webkit-tap-highlight-color:transparent;position:relative;overflow:hidden}
+/* نشست رنگ پس‌زمینه */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(1100px 520px at 85% -8%,color-mix(in srgb,var(--ac) 12%,transparent),transparent 62%),
+             radial-gradient(900px 480px at 6% 14%,color-mix(in srgb,var(--ac2) 12%,transparent),transparent 62%),
+             radial-gradient(760px 420px at 50% 108%,color-mix(in srgb,var(--ac3) 8%,transparent),transparent 65%);
+}
+/* ============ شفق متحرک ============ */
+.aur{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+.aur i{position:absolute;display:block;border-radius:50%;filter:blur(64px);opacity:.34;will-change:transform}
+.aur i:nth-child(1){width:380px;height:380px;top:-160px;right:-120px;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 60%,transparent),transparent 66%);animation:fl1 21s var(--e) infinite alternate}
+.aur i:nth-child(2){width:340px;height:340px;top:140px;left:-160px;background:radial-gradient(circle,color-mix(in srgb,var(--ac2) 55%,transparent),transparent 66%);animation:fl2 26s var(--e) infinite alternate}
+.aur i:nth-child(3){width:320px;height:320px;bottom:-150px;right:18%;background:radial-gradient(circle,color-mix(in srgb,var(--ac3) 42%,transparent),transparent 66%);animation:fl3 31s var(--e) infinite alternate}
+.aur i:nth-child(4){width:260px;height:260px;top:38%;right:-140px;background:radial-gradient(circle,color-mix(in srgb,var(--ok) 38%,transparent),transparent 66%);animation:fl1 24s var(--e) infinite alternate-reverse}
+.aur i:nth-child(5){width:300px;height:300px;bottom:6%;left:-130px;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 44%,transparent),transparent 66%);animation:fl2 29s var(--e) infinite alternate-reverse}
+@keyframes fl1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-44px,64px,0) scale(1.16)}}
+@keyframes fl2{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(50px,-42px,0) scale(1)}}
+@keyframes fl3{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-32px,-56px,0) scale(1.18)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .aur i{opacity:.5}}
+:root[data-theme="dark"] .aur i{opacity:.5}
+/* نوار پیشرفت اسکرول */
+#sp{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;transform:scaleX(0);transform-origin:right center;background:linear-gradient(90deg,var(--ac),var(--ac2) 55%,var(--ac3));box-shadow:0 0 14px var(--glow);pointer-events:none}
+.w{max-width:820px;margin:0 auto;padding:0 14px;position:relative;z-index:1}
+/* ============ هدر ============ */
+.hd{padding:26px 0 4px}
+.kicker{display:flex;align-items:center;gap:9px;font-family:Archivo,Vazirmatn,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.kicker::before{content:'';width:26px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ac),var(--ac2));flex:none;box-shadow:0 0 10px var(--glow);animation:kbar 3.6s var(--e) infinite}
+@keyframes kbar{0%,100%{width:26px}50%{width:46px}}
+.hdrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+h1{
+  font-size:clamp(1.5rem,4.6vw,2rem);font-weight:900;margin:0;letter-spacing:0;line-height:1.5;
+  background:linear-gradient(100deg,var(--tx) 18%,color-mix(in srgb,var(--ac) 80%,var(--tx)) 38%,color-mix(in srgb,var(--ac2) 75%,var(--tx)) 52%,var(--tx) 74%);
+  background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:hshim 8s var(--e) infinite;
+}
+@keyframes hshim{0%,52%{background-position:0% 0}78%,100%{background-position:100% 0}}
+h1::after{content:'';display:block;width:112px;height:8px;border-radius:99px;margin-top:12px;
+  background:linear-gradient(90deg,var(--ac),var(--ac2) 55%,var(--ac3));background-size:220% 100%;
+  animation:grf 6s linear infinite;box-shadow:0 6px 20px -8px var(--glow)}
+@keyframes grf{to{background-position:220% 0}}
+#thm,#set{width:46px;height:46px;border-radius:15px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh);flex:none;transition:transform .25s var(--es),border-color .2s,background .2s,box-shadow .3s;animation:riseIn .6s var(--e) .08s both}
+#thm:hover,#set:hover{border-color:var(--acc);transform:translateY(-2px) rotate(-8deg);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 14%,transparent),var(--sh)}
+#thm:active,#set:active{transform:scale(.94)}
+#thm svg,#set svg{animation:spinIn .5s var(--es)}
+@keyframes spinIn{from{transform:rotate(-70deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--ln);background:var(--cd);font-size:.8rem;font-weight:600;color:var(--mu);animation:riseIn .55s var(--e) both;transition:transform .25s var(--e),border-color .25s var(--e),color .2s}
+.chip:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ac) 40%,var(--ln));color:var(--tx)}
+.chips>.chip:nth-child(1){animation-delay:.04s}.chips>.chip:nth-child(2){animation-delay:.1s}.chips>.chip:nth-child(3){animation-delay:.16s}
+.chips>.chip:first-child{background:var(--grad);border-color:transparent;color:var(--on-ac);font-weight:800;box-shadow:0 10px 24px -14px color-mix(in srgb,var(--ac) 80%,transparent),0 8px 20px -14px color-mix(in srgb,var(--ac2) 70%,transparent)}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ============ نویگیشن ============ */
+nav{
+  position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:9;display:flex;gap:5px;padding:6px;margin-top:22px;
+  background:var(--navbg);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);
+  border:1px solid var(--ln);border-radius:18px;
+  box-shadow:0 14px 30px -22px rgba(0,0,0,.55);
+  transition:box-shadow .35s var(--e),border-color .35s var(--e),transform .35s var(--e);
+  animation:riseIn .6s var(--e) .1s both;
+}
+.scrolled nav{box-shadow:0 20px 44px -24px rgba(0,0,0,.65);border-color:color-mix(in srgb,var(--ac) 26%,var(--ln))}
+nav .pill{
+  position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:12px;background:var(--grad);
+  box-shadow:0 10px 26px -12px color-mix(in srgb,var(--ac) 75%,transparent),0 8px 22px -14px color-mix(in srgb,var(--ac2) 70%,transparent);
+  transition:transform .46s var(--es),width .46s var(--es);z-index:0;pointer-events:none;
+}
+nav button{position:relative;z-index:1;flex:1;min-height:44px;padding:8px 4px;border:0;background:transparent;color:var(--mu);border-radius:12px;font-weight:800;font-size:.9rem;cursor:pointer;transition:color .2s,background .2s,transform .2s var(--es);white-space:nowrap}
+nav button:hover{color:var(--tx);background:var(--cd2)}
+nav button:active{transform:scale(.97)}
+nav button[aria-current="page"]{color:var(--on-ac);background:transparent;box-shadow:none}
+nav button[aria-current="page"]:hover{color:var(--on-ac);background:transparent}
+/* ============ تب‌ها و کارت‌ها ============ */
+.tab{display:none;padding-top:16px}
+.tab.on{display:block;animation:tabIn .45s var(--e) both}
+@keyframes tabIn{from{opacity:0;transform:translateY(14px) scale(.995);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.cd{background:linear-gradient(180deg,color-mix(in srgb,var(--cd) 96%,var(--ac2) 4%),var(--cd));border:1px solid var(--ln);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh);position:relative}
+.cd>*{position:relative}
+/* درخشش نشانگر موس روی کارت‌ها */
+.cd::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s var(--e);background:radial-gradient(340px 240px at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--ac) 11%,transparent),transparent 66%)}
+@media(hover:hover) and (pointer:fine){.cd:hover::before{opacity:1}}
+/* ظاهر شدن نرم کارت‌ها با اسکرول */
+.rv{opacity:0;transform:translateY(18px) scale(.995)}
+.rv.in{opacity:1;transform:none;transition:opacity .66s var(--e),transform .66s var(--e);transition-delay:var(--d,0s)}
+.cd>h2{display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:800;margin:0 0 12px}
+.cd>h2::before{content:'';width:8px;height:8px;background:var(--grad);border-radius:2px;transform:rotate(45deg);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 16%,transparent)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{color:var(--mu);font-size:.78rem;font-weight:600}
+.v{font-weight:800;font-size:1.06rem;line-height:1.55;margin-top:3px}
+.tile{background:var(--cd2);border:1px solid var(--ln2);border-radius:var(--r2);padding:11px 12px;min-width:0;transition:transform .3s var(--e),border-color .3s var(--e),background .3s,box-shadow .3s}
+.tile .k{font-family:Archivo,sans-serif;font-weight:800;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.tile .v{font-family:Archivo,sans-serif;font-size:1.4rem;font-variant-numeric:tabular-nums;margin-top:2px}
+.sub{color:var(--mu);font-size:.88rem;margin:0}
+ul{margin:0;padding-inline-start:18px}
+@media(hover:hover) and (pointer:fine){
+  .cd:not(.day):not(.today){transition:transform .32s var(--e),box-shadow .32s var(--e),border-color .32s var(--e)}
+  .cd:not(.day):not(.today):hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--ac) 36%,var(--ln))}
+  .tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ac) 30%,var(--ln2));box-shadow:0 12px 26px -20px color-mix(in srgb,var(--ac) 60%,transparent)}
+}
+/* ============ داشبورد: پیشرفت هفتگی ============ */
+.wkrow{display:flex;gap:16px;align-items:center}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring .rb{fill:none;stroke:color-mix(in srgb,var(--mu) 30%,transparent);stroke-width:11}
+.ring .rf{fill:none;stroke:url(#rgd);stroke-width:11;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .9s var(--e);filter:drop-shadow(0 2px 8px color-mix(in srgb,var(--ac) 45%,transparent))}
+.rv2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3px}
+.rv2 b{font-family:Vazirmatn,Archivo,sans-serif;font-weight:900;font-size:1.5rem;line-height:1;font-variant-numeric:tabular-nums}
+.rv2 i{font-style:normal;font-size:.72rem;font-weight:800;color:var(--mu)}
+.wktxt{flex:1;min-width:0}
+.bar{height:10px;background:var(--ln);border-radius:99px;overflow:hidden;margin-top:9px;position:relative}
+.bar i{position:relative;display:block;height:100%;border-radius:99px;width:0;transition:width .7s var(--e);overflow:hidden;background:linear-gradient(90deg,var(--ac),var(--ac2) 50%,var(--ac) 100%);background-size:220% 100%;animation:grf 4.5s linear infinite;box-shadow:0 0 12px color-mix(in srgb,var(--ac) 45%,transparent)}
+.bar i::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.5) 50%,transparent 80%);transform:translateX(-100%);animation:sheen 2.8s var(--e) infinite}
+@keyframes sheen{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}
+.strip div{position:relative;border:1px solid var(--ln);border-radius:11px;padding:8px 2px 7px;text-align:center;font-size:.7rem;color:var(--mu);line-height:1.4;background:var(--cd2);transition:transform .3s var(--e),background .3s,border-color .3s;animation:cellIn .5s var(--es) both}
+.strip div:nth-child(1){animation-delay:.02s}.strip div:nth-child(2){animation-delay:.06s}.strip div:nth-child(3){animation-delay:.1s}.strip div:nth-child(4){animation-delay:.14s}.strip div:nth-child(5){animation-delay:.18s}.strip div:nth-child(6){animation-delay:.22s}.strip div:nth-child(7){animation-delay:.26s}
+@keyframes cellIn{from{opacity:0;transform:scale(.88) translateY(6px)}to{opacity:1;transform:none}}
+.strip div:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ac) 35%,var(--ln))}
+.strip div b{display:block;font-family:Archivo,sans-serif;font-size:.95rem;color:var(--tx);font-weight:800}
+.strip div.t{background:var(--grad);border-color:transparent;color:var(--on-ac);font-weight:700;box-shadow:0 8px 20px -14px color-mix(in srgb,var(--ac) 80%,transparent)}
+.strip div.t b{color:var(--on-ac)}
+.strip div.now{outline:2px solid var(--ok);outline-offset:1px;animation:cellIn .5s var(--es) both,nowGlow 2.6s var(--e) infinite}
+@keyframes nowGlow{0%,100%{outline-color:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 34%,transparent)}50%{outline-color:color-mix(in srgb,var(--ok) 30%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 0%,transparent)}}
+/* ============ کارت امروز ============ */
+.today{
+  overflow:hidden;
+  box-shadow:0 0 38px -20px color-mix(in srgb,var(--ac) 65%,transparent),0 0 34px -22px color-mix(in srgb,var(--ac2) 55%,transparent),var(--sh);
+  border-color:transparent;border-radius:calc(var(--r) + 1px);
+  background:radial-gradient(440px 180px at 88% -32%,color-mix(in srgb,var(--ac) 17%,transparent),transparent 70%),
+             radial-gradient(380px 200px at 6% 118%,color-mix(in srgb,var(--ac2) 13%,transparent),transparent 70%),
+             color-mix(in srgb,var(--ac) 7%,var(--cd));
+}
+.today::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:2px;
+  background:conic-gradient(from var(--ang),var(--ac),var(--ac2) 28%,var(--ac3) 52%,var(--ac) 78%,var(--ac));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:spinAng 8s linear infinite;pointer-events:none;opacity:1;
+}
+@keyframes spinAng{to{--ang:360deg}}
+.tk{font-size:.75rem;font-weight:800;color:var(--acc);margin-bottom:4px}
+.th{font-size:1.12rem;font-weight:800;line-height:1.5}
+.ts{font-size:.85rem;color:var(--mu);margin-top:2px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.today .btn.sm{animation:breathe 3.2s var(--e) infinite}
+@keyframes breathe{0%,100%{box-shadow:0 12px 26px -14px color-mix(in srgb,var(--ac) 85%,transparent),0 10px 24px -16px color-mix(in srgb,var(--ac2) 60%,transparent)}50%{box-shadow:0 16px 36px -12px color-mix(in srgb,var(--ac) 95%,transparent),0 14px 30px -14px color-mix(in srgb,var(--ac2) 75%,transparent)}}
+/* ============ اهداف و ریکاوری ============ */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding-inline-start:27px;padding-bottom:17px;font-size:.92rem;transition:transform .3s var(--e)}
+.tl li:hover{transform:translateX(-3px)}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:'';position:absolute;inset-inline-start:2px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 20%,transparent);transition:box-shadow .3s}
+.tl li:hover::before{box-shadow:0 0 0 7px color-mix(in srgb,var(--ac) 26%,transparent)}
+.tl li:not(:last-child)::after{content:'';position:absolute;inset-inline-start:7.5px;top:27px;bottom:2px;width:2px;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 35%,var(--ln)),var(--ln));border-radius:2px}
+.per{display:inline-block;background:var(--cd2);border:1px solid var(--ln);border-radius:99px;padding:2px 11px;font-size:.76rem;font-weight:800;color:var(--acc);margin-inline-end:8px;white-space:nowrap}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{position:relative;padding-inline-start:27px;margin-bottom:11px;font-size:.9rem;line-height:1.85}
+.ck li:last-child{margin-bottom:0}
+.ck li::before{content:'';position:absolute;inset-inline-start:0;top:7px;width:17px;height:17px;border-radius:5px;background:var(--grad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23041118' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5.5 5.5L20 6.5'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 6px 14px -8px color-mix(in srgb,var(--ac) 75%,transparent)}
+/* ============ برنامه هفتگی ============ */
+.rrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rrow>div{min-width:0}
+.rrow b{display:block;font-size:.92rem;font-weight:800}
+.rrow span{display:block;font-size:.78rem;color:var(--mu);font-weight:400}
+.rbt{border:1px solid color-mix(in srgb,var(--rd) 50%,transparent);background:none;color:var(--rd);border-radius:99px;padding:9px 15px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;min-height:38px;flex:none;transition:background .2s,color .2s,border-color .2s,transform .15s var(--es)}
+.rbt:active{transform:scale(.96)}
+.rbt:hover,.rbt.arm{background:var(--rd);color:#fff;border-color:transparent}
+.rbt.arm{animation:shake .45s var(--e)}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.day{overflow:hidden}
+.day.done{border-color:color-mix(in srgb,var(--ok) 42%,var(--ln))}
+.day.done::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--ac) 24%,transparent) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 1.1s var(--e)}
+@keyframes sweep{to{transform:translateX(120%)}}
+.dh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bdg{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:15px;background:var(--grad);color:var(--on-ac);font-family:Archivo,sans-serif;font-weight:800;font-size:1.3rem;box-shadow:0 12px 26px -14px color-mix(in srgb,var(--ac) 85%,transparent),0 10px 22px -16px color-mix(in srgb,var(--ac2) 70%,transparent);transition:transform .4s var(--es)}
+.day.done .bdg{transform:scale(1.06) rotate(-6deg);animation:pop .5s var(--es)}
+.dt{flex:1;min-width:0}
+.dh h2{margin:0;font-size:1.05rem;font-weight:800;line-height:1.5}
+.fx{color:var(--mu);font-weight:600}
+.tag{display:inline-block;margin-top:5px;font-size:.72rem;background:var(--cd2);border:1px solid var(--ln);border-radius:99px;padding:2px 11px;color:var(--mu);font-weight:700}
+.dp{flex:none;text-align:center}
+.dpc{display:block;font-family:Archivo,sans-serif;font-weight:800;font-size:.92rem;font-variant-numeric:tabular-nums;color:var(--acc);direction:ltr}
+.dpc.bump{animation:bump .4s var(--es)}
+@keyframes bump{50%{transform:scale(1.22)}}
+.mini{display:block;width:64px;height:6px;background:var(--ln);border-radius:99px;overflow:hidden;margin-top:5px}
+.mini i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .5s var(--e)}
+.wu{font-size:.85rem;color:var(--mu);background:var(--cd2);border:1px solid var(--ln2);border-radius:var(--r3);padding:9px 12px;margin:0 0 8px;line-height:1.85}
+.wu b{color:var(--tx);font-weight:800}
+.ex{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:11px 8px;margin:0 -8px;border-top:1px solid var(--ln2);border-radius:var(--r3);transition:background .2s var(--e);animation:rowIn .5s var(--e) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ex::before{content:'';position:absolute;inset-inline-start:0;top:9px;bottom:9px;width:3px;border-radius:99px;background:var(--grad);transform:scaleY(0);transform-origin:top;transition:transform .38s var(--es)}
+.ex.d::before{transform:scaleY(1)}
+.wu+.ex{border-top:0}
+.ex:hover{background:var(--cd2)}
+.ex input{appearance:none;-webkit-appearance:none;width:27px;height:27px;flex:none;border-radius:9px;border:2px solid var(--ln);background:var(--cd);cursor:pointer;transition:border-color .18s,background .25s,transform .2s var(--es),box-shadow .25s}
+.ex input:hover{border-color:var(--acc);transform:scale(1.07);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 13%,transparent)}
+.ex input:checked{background:var(--grad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23041118' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5.5 5.5L20 6.5'/%3E%3C/svg%3E") center/15px no-repeat;border-color:transparent;animation:tick .4s var(--es);box-shadow:0 8px 18px -12px color-mix(in srgb,var(--ac) 85%,transparent)}
+@keyframes tick{0%{transform:scale(.7)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes pop{50%{transform:scale(1.18)}}
+.ix{font-family:Archivo,sans-serif;font-weight:800;font-size:.72rem;color:var(--mu);letter-spacing:.06em;min-width:16px;text-align:center;flex:none;transition:color .2s}
+.ex .n{flex:1;min-width:0;cursor:pointer;padding:2px 0}
+.ex .n b{display:block;position:relative;direction:ltr;text-align:right;font-family:Archivo,sans-serif;font-weight:800;font-size:.92rem;letter-spacing:.03em;text-transform:uppercase;transition:color .2s,opacity .3s}
+.ex .n b::after{content:'';position:absolute;inset-inline:0;top:56%;height:1.5px;background:currentColor;border-radius:2px;transform:scaleX(0);transform-origin:right center;transition:transform .38s var(--e)}
+.ex:hover .n b{color:var(--acc)}
+.ex .n em{font-style:normal;font-size:.83rem;color:var(--mu);transition:opacity .3s}
+.ex .s{direction:ltr;font-family:Archivo,sans-serif;font-weight:800;font-size:.84rem;white-space:nowrap;background:var(--cd);border:1px solid var(--ln);border-radius:99px;padding:5px 11px;flex:none;transition:opacity .3s,background .2s}
+.rt{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ln);background:var(--cd2);color:var(--acc);border-radius:99px;padding:8px 11px;font-family:Archivo,sans-serif;font-weight:800;font-size:.8rem;line-height:1;cursor:pointer;direction:ltr;flex:none;min-height:36px;transition:background .2s,color .2s,border-color .2s,transform .15s var(--es),box-shadow .25s}
+.rt:hover{background:var(--ac);color:var(--on-ac);border-color:transparent;transform:translateY(-1px);box-shadow:0 8px 20px -12px color-mix(in srgb,var(--ac) 80%,transparent)}
+.rt:active{transform:scale(.95)}
+.ex.d{background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.ex.d .n b{opacity:.5}
+.ex.d .n b::after{transform:scaleX(1)}
+.ex.d .n em{opacity:.5}
+.ex.d .s,.ex.d .rt,.ex.d .ix{opacity:.55}
+.ex .burst{position:absolute;width:0;height:0;pointer-events:none;z-index:4}
+.ex .burst i{position:absolute;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--glow);opacity:0;animation:bfly .62s var(--e) var(--dl,0ms) forwards}
+@keyframes bfly{0%{opacity:1;transform:rotate(var(--a)) translateX(0) scale(.45)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scale(1.05)}}
+/* ============ تب پیشرفت ============ */
+.fld label{display:block;font-size:.78rem;font-weight:800;color:var(--mu);margin-bottom:6px}
+input[type=number],input[type=date]{width:100%;padding:11px;border:1px solid var(--ln);border-radius:var(--r3);background:var(--cd2);color:var(--tx);font-family:Archivo,sans-serif;font-weight:800;font-size:1.05rem;direction:ltr;text-align:center;min-height:46px;transition:border-color .2s,background .2s,box-shadow .25s,transform .2s var(--e)}
+input[type=number]:hover,input[type=date]:hover{border-color:color-mix(in srgb,var(--ac) 35%,var(--ln))}
+input[type=number]:focus,input[type=date]:focus{border-color:var(--acc);background:var(--cd);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 16%,transparent);transform:translateY(-1px)}
+label{font-size:.8rem;color:var(--mu)}
+.btn{display:block;width:100%;background:var(--grad);color:var(--on-ac);border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:.95rem;cursor:pointer;margin-top:13px;transition:transform .22s var(--es),box-shadow .3s,filter .2s;box-shadow:0 14px 30px -14px color-mix(in srgb,var(--ac) 75%,transparent),0 10px 26px -16px color-mix(in srgb,var(--ac2) 70%,transparent);text-align:center}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:scale(.98)}
+.btn.sm{width:auto;margin-top:0;padding:11px 16px;font-size:.87rem;white-space:nowrap;border-radius:12px}
+.ch{direction:ltr}
+.chbox{background:var(--cd2);border:1px solid var(--ln2);border-radius:var(--r2);padding:12px;overflow:hidden}
+.chbox svg{display:block;width:100%;height:auto}
+.grid{stroke:var(--ln);stroke-width:1;stroke-dasharray:3 5}
+.linea{stroke:var(--acc);fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 7px color-mix(in srgb,var(--ac) 45%,transparent))}
+.lineb{stroke:var(--ok);fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 7px color-mix(in srgb,var(--ok) 38%,transparent))}
+.dota{fill:var(--acc)}.dotb{fill:var(--ok)}
+.dota,.dotb{animation:dotIn .5s var(--es) both;transform-box:fill-box;transform-origin:center;stroke:var(--cd);stroke-width:1.5}
+@keyframes dotIn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.areaa{fill:url(#ga);animation:fadeIn .9s var(--e) .15s both}
+@keyframes fadeIn{from{opacity:0}to{opacity:.9}}
+.gs0{stop-color:var(--ac);stop-opacity:.30}.gs1{stop-color:var(--ac);stop-opacity:0}
+.gs0b{stop-color:var(--ac)}.gs1b{stop-color:var(--ac2)}
+.ax{fill:var(--mu);font-family:Archivo,sans-serif;font-size:8px;font-weight:800;direction:ltr}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lgd{display:flex;gap:18px;justify-content:center;margin-top:11px;flex-wrap:wrap}
+.lg{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:700;color:var(--mu);font-family:Archivo,sans-serif}
+.lg::before{content:'';width:16px;height:4px;border-radius:2px;background:var(--acc)}
+.lg.b::before{background:var(--ok)}
+.tw{overflow-x:auto;border:1px solid var(--ln2);border-radius:13px}
+table{width:100%;border-collapse:collapse;font-size:.85rem;direction:ltr;text-align:center;min-width:340px}
+th{background:var(--cd2);font-family:Archivo,sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);padding:11px 6px;border-bottom:1px solid var(--ln)}
+td{padding:10px 6px;border-bottom:1px solid var(--ln2);font-family:Archivo,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+tbody tr{transition:background .2s}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:var(--cd2)}
+tbody tr:hover td{background:color-mix(in srgb,var(--ac) 9%,var(--cd2))}
+tbody tr{animation:rowIn .4s var(--e) both}
+tbody tr:nth-child(2){animation-delay:.03s}tbody tr:nth-child(3){animation-delay:.06s}tbody tr:nth-child(4){animation-delay:.09s}tbody tr:nth-child(5){animation-delay:.12s}tbody tr:nth-child(6){animation-delay:.15s}tbody tr:nth-child(7){animation-delay:.18s}tbody tr:nth-child(8){animation-delay:.21s}tbody tr:nth-child(9){animation-delay:.24s}
+td.empty{font-family:Vazirmatn,sans-serif;font-weight:400;color:var(--mu);font-size:.86rem;padding:22px 8px}
+.empty{text-align:center;color:var(--mu);font-size:.86rem;padding:16px 4px;margin:0}
+.dlr{border:1px solid var(--ln);background:var(--cd);color:var(--mu);width:28px;height:28px;border-radius:9px;display:inline-grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s var(--es);padding:0}
+.dlr:hover{background:var(--rd);border-color:transparent;color:#fff}
+.dlr:active{transform:scale(.9)}
+/* ============ مودال ============ */
+.m{position:fixed;inset:0;background:rgba(4,6,12,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:flex-end;justify-content:center;z-index:20;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s var(--e),visibility .32s}
+.m.on{opacity:1;visibility:visible;pointer-events:auto}
+.m .b{position:relative;background:var(--cd);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:10px 18px calc(34px + env(safe-area-inset-bottom,0px));max-height:86vh;overflow:auto;box-shadow:var(--sh2);border:1px solid var(--ln);border-bottom:0;overscroll-behavior:contain;touch-action:pan-y;transform:translateY(70px) scale(.98);opacity:0;transition:transform .46s var(--es),opacity .3s var(--e)}
+.m.on .b{transform:none;opacity:1}
+@media(min-width:600px){.m{align-items:center;padding:24px}.m .b{border-bottom:1px solid var(--ln);border-radius:26px;max-height:82vh}.m .b .grab{margin-bottom:20px}}
+.grab{width:46px;height:5px;border-radius:99px;background:var(--ln);margin:0 auto 26px;transition:background .2s,width .3s var(--e)}
+.m .b:hover .grab{background:var(--acc);width:60px}
+.b h3{margin:0;direction:ltr;text-align:right;font-family:Archivo,sans-serif;font-weight:800;font-size:1.28rem;text-transform:uppercase;letter-spacing:.02em;line-height:1.35;animation:riseIn .45s var(--e) .06s both}
+.b .fa{color:var(--mu);margin:4px 0 0;font-size:.95rem;animation:riseIn .45s var(--e) .1s both}
+.b p{margin:6px 0;line-height:1.9;font-size:.93rem;animation:riseIn .45s var(--e) .14s both}
+.b .l{font-size:.76rem;font-weight:800;color:var(--acc);margin-top:18px;padding-top:14px;border-top:1px dashed var(--ln)}
+.b .chips{margin-top:9px}
+.b .chips .chip{padding:5px 12px;font-size:.78rem;animation:riseIn .45s var(--es) both}
+.b .chips .chip:nth-child(1){animation-delay:.06s}.b .chips .chip:nth-child(2){animation-delay:.1s}.b .chips .chip:nth-child(3){animation-delay:.14s}.b .chips .chip:nth-child(4){animation-delay:.18s}
+.x{position:absolute;left:18px;top:18px;z-index:2;border:1px solid var(--ln);background:var(--cd2);color:var(--tx);border-radius:99px;padding:7px 15px;font-size:.82rem;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s var(--es)}
+.x:hover{background:var(--ac);border-color:transparent;color:var(--on-ac);transform:rotate(-4deg) scale(1.04)}
+/* ============ تایمر استراحت ============ */
+body.womo #tm{display:none}
+#tm{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:540px;margin:0 auto;background:color-mix(in srgb,var(--cd) 95%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--ln);border-radius:20px;padding:11px 14px;display:flex;gap:8px;align-items:center;justify-content:center;z-index:10;flex-wrap:wrap;box-shadow:var(--sh2);overflow:hidden;animation:dockIn .6s var(--e) .25s both;transition:border-color .4s var(--e)}
+@keyframes dockIn{from{transform:translateY(120%);opacity:0}to{transform:none;opacity:1}}
+#tm::before{content:'';position:absolute;top:0;right:0;height:3px;width:var(--tp,0%);background:linear-gradient(90deg,var(--ac),var(--ac2) 55%,var(--ac3));transition:width 1s linear;box-shadow:0 0 10px var(--glow)}
+#tm.nopr::before{transition:none}
+#tm .k{font-size:.78rem;font-weight:800;color:var(--mu)}
+#tm output{font-family:Archivo,sans-serif;font-weight:900;font-size:1.5rem;min-width:78px;text-align:center;direction:ltr;font-variant-numeric:tabular-nums;line-height:1.1}
+#tm output.tk{animation:tb .35s var(--e)}
+@keyframes tb{50%{transform:scale(1.06);color:var(--acc)}}
+#tm button{border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:99px;padding:8px 12px;font-family:Archivo,sans-serif;font-weight:800;font-size:.85rem;line-height:1;cursor:pointer;min-height:36px;transition:background .2s,color .2s,border-color .2s,transform .18s var(--es)}
+#tm button:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
+#tm button:active{transform:scale(.94)}
+#tm button.on{background:var(--grad);border-color:transparent;color:var(--on-ac);animation:tick .45s var(--es)}
+#tm button.on:hover{color:var(--on-ac)}
+#tm #tx{background:var(--tx);color:var(--bg);border-color:transparent;font-family:Vazirmatn,sans-serif;font-size:.82rem}
+#tm #tx:hover{opacity:.85;color:var(--bg);border-color:transparent}
+#tm.run{border-color:color-mix(in srgb,var(--ac) 45%,var(--ln))}
+#tm.end{border-color:var(--ok);animation:endPulse 1.5s var(--e) infinite}
+@keyframes endPulse{0%,100%{box-shadow:var(--sh2),0 0 0 0 color-mix(in srgb,var(--ok) 40%,transparent)}50%{box-shadow:var(--sh2),0 0 0 12px color-mix(in srgb,var(--ok) 0%,transparent)}}
+#tm.end output{color:var(--ok);animation:blink .8s ease-in-out infinite alternate}
+@keyframes blink{from{opacity:1}to{opacity:.45}}
+/* ============ توست ============ */
+.toast{position:fixed;left:50%;bottom:calc(var(--tmb,72px) + 26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,26px) scale(.96);display:flex;align-items:center;gap:9px;background:var(--tx);color:var(--bg);padding:12px 22px;border-radius:99px;font-weight:700;font-size:.88rem;box-shadow:var(--sh2);opacity:0;pointer-events:none;transition:opacity .3s var(--e),transform .34s var(--es);z-index:30;max-width:88vw;text-align:center}
+.toast::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--grad);flex:none;animation:kbar 1.6s var(--e) infinite}
+.toast.warn::before{background:var(--rd);animation:none}
+.toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+/* ============ افکت‌ها ============ */
+.ripp{position:absolute;border-radius:50%;background:currentColor;opacity:.25;pointer-events:none;transform:scale(.15);animation:rip .62s var(--e) forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.flash{animation:flash 1.6s var(--e) 1}
+@keyframes flash{0%,42%{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 90%,transparent),0 0 0 12px color-mix(in srgb,var(--ac) 20%,transparent),var(--sh)}100%{box-shadow:0 0 0 0 transparent,var(--sh)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .aur{display:none}
+  .rv{opacity:1;transform:none}
+}
+/* ============ تنظیمات و اجزای جدید ============ */
+.hbtns{display:flex;gap:8px;flex:none}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sws{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:4px}
+.swbtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 4px;border:1px solid var(--ln);background:var(--cd2);border-radius:14px;cursor:pointer;transition:transform .2s var(--es),border-color .2s,box-shadow .25s;font-weight:700;font-size:.72rem;color:var(--mu)}
+.swbtn i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--sa),var(--sb));box-shadow:0 8px 18px -10px var(--sa)}
+.swbtn.on{border-color:var(--acc);color:var(--tx);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 16%,transparent)}
+.swbtn:hover{transform:translateY(-2px)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px;font-size:.9rem;cursor:pointer;border-bottom:1px solid var(--ln2)}
+.swt{appearance:none;-webkit-appearance:none;width:46px;height:27px;border-radius:99px;background:var(--ln);position:relative;cursor:pointer;flex:none;transition:background .25s;border:1px solid var(--ln)}
+.swt::after{content:'';position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28);transition:transform .25s var(--es)}
+.swt:checked{background:var(--ac);border-color:transparent}
+.swt:checked::after{transform:translateX(19px)}
+.dbts{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+.btn.inline{width:auto;margin-top:0;flex:1;min-width:130px;padding:12px 16px;font-size:.86rem;border-radius:13px}
+.btn.ghost{background:var(--cd2);color:var(--tx);border:1px solid var(--ln);box-shadow:none}
+.btn.ghost:hover{filter:none;border-color:var(--acc);color:var(--acc)}
+.hintc{font-size:.78rem;color:var(--mu);margin:7px 0 0;line-height:1.8}
+.hintc.on{color:var(--acc)}
+.dfield{grid-column:1/-1}
+.ban{display:flex;align-items:flex-start;gap:11px;background:color-mix(in srgb,var(--ac) 8%,var(--cd));border:1px solid color-mix(in srgb,var(--ac) 40%,var(--ln));border-radius:var(--r2);padding:12px 13px;margin-bottom:12px;box-shadow:var(--sh);animation:riseIn .5s var(--e) both}
+.ban.warn{background:color-mix(in srgb,var(--rd) 8%,var(--cd));border-color:color-mix(in srgb,var(--rd) 42%,var(--ln))}
+.ban .bi{font-size:1.15rem;line-height:1.3;flex:none}
+.ban .bt{flex:1;min-width:0;font-size:.84rem;color:var(--mu);line-height:1.75}
+.ban .bt b{display:block;color:var(--tx);font-size:.9rem;margin-bottom:2px}
+.ban .bx{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--ln);background:var(--cd);color:var(--mu);cursor:pointer;font-size:1rem;line-height:1;display:grid;place-items:center;transition:background .2s,color .2s}
+.ban .bx:hover{background:var(--rd);color:#fff;border-color:transparent}
+.wrow{display:flex;gap:10px;align-items:flex-end}
+.wrow .fld{flex:1;min-width:0}
+.wnow{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.wnow b{font-family:Archivo,sans-serif;font-size:1.8rem;font-weight:900;direction:ltr;font-variant-numeric:tabular-nums}
+.wnow i{font-style:normal;color:var(--mu);font-weight:700}
+.wdl{font-size:.8rem;font-weight:800;color:var(--mu);margin-inline-start:auto}
+.wdl.up{color:var(--rd)}
+.wdl.down{color:var(--ok)}
+.spk{margin-top:10px;padding:8px 10px}
+.btn.wgo{margin-top:14px}
+.tbtns{display:flex;gap:8px;flex:none}
+.tbtns .btn{flex:1}
+/* ============ حالت تمرین ============ */
+.wo{position:fixed;inset:0;z-index:14;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s var(--e),visibility .32s;display:flex}
+.wo.on{opacity:1;visibility:visible;pointer-events:auto}
+.wo::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 360px at 50% 42%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 72%)}
+.woex:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.wobs{max-width:640px;width:100%;margin:0 auto;display:flex;flex-direction:column;flex:1;min-height:0;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.wohead{display:flex;align-items:center;gap:12px}
+.wocl{width:42px;height:42px;border-radius:14px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);font-size:1rem;cursor:pointer;display:grid;place-items:center;flex:none;transition:transform .2s var(--es),border-color .2s,color .2s}
+.wocl:hover{border-color:var(--acc);color:var(--acc);transform:rotate(90deg)}
+.wotl{flex:1;min-width:0}
+.wotl b{display:block;font-size:.95rem;font-weight:800}
+.wotl span{font-size:.76rem;color:var(--mu);font-family:Archivo,sans-serif;direction:ltr;font-variant-numeric:tabular-nums}
+.woc{font-family:Archivo,sans-serif;font-weight:800;color:var(--acc);direction:ltr;font-size:1.05rem;flex:none}
+.wobar{height:6px;background:color-mix(in srgb,var(--mu) 22%,transparent);border-radius:99px;margin:14px 0 4px;overflow:hidden;flex:none}
+.wobar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .5s var(--e);box-shadow:0 0 10px var(--glow)}
+.wobody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;padding:16px 0;position:relative;overscroll-behavior:contain}
+.woex{display:block;width:100%;text-align:center;background:var(--cd);border:1px solid var(--ln);border-radius:24px;padding:30px 18px 26px;box-shadow:var(--sh2);cursor:pointer;position:relative;transition:transform .25s var(--es),border-color .2s;animation:riseIn .45s var(--e) both}
+.woex:active{transform:scale(.985)}
+.woex .woix{display:block;font-family:Archivo,sans-serif;font-weight:800;font-size:.78rem;color:var(--acc);letter-spacing:.2em;margin-bottom:10px;direction:ltr}
+.woex b{display:block;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(1.35rem,6.2vw,1.95rem);letter-spacing:.02em;line-height:1.25;text-transform:uppercase;direction:ltr}
+.woex em{display:block;font-style:normal;color:var(--mu);font-size:.95rem;margin-top:7px}
+.woex .woz{display:block;max-width:128px;margin:14px auto 2px;opacity:.92}
+.woex .woz svg{max-width:100%}
+.wotl .wok{display:block;font-size:.64rem;color:var(--mu);font-weight:600;font-family:Vazirmatn,sans-serif;direction:rtl;margin-top:1px}
+.woex .s{display:inline-block;margin-top:16px;font-family:Archivo,sans-serif;font-weight:800;background:var(--cd2);border:1px solid var(--ln);border-radius:99px;padding:6px 16px;font-size:.95rem;direction:ltr}
+.woex.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--ln))}
+.woex.done::after{content:'✓';position:absolute;top:12px;inset-inline-end:14px;width:32px;height:32px;border-radius:11px;background:var(--grad);color:var(--on-ac);display:grid;place-items:center;font-weight:900;font-size:1rem}
+.worow{display:flex;gap:10px;margin-top:16px}
+.worow .btn{margin-top:0;flex:1}
+.wosm{flex:none;border:1px solid var(--ln);background:var(--cd2);color:var(--acc);font-family:Archivo,sans-serif;font-weight:800;border-radius:14px;padding:0 16px;cursor:pointer;font-size:.92rem;transition:background .2s,color .2s,border-color .2s,transform .15s var(--es)}
+.wosm:hover{border-color:var(--acc);transform:translateY(-1px)}
+#worest{display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:12px 0;animation:riseIn .4s var(--e) both}
+.wo.rest #wocard{display:none}
+.wo.rest #worest{display:flex}
+#worest .wok{font-size:.8rem;font-weight:800;color:var(--acc);letter-spacing:.06em}
+#woto{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3.2rem,17vw,4.8rem);line-height:1;direction:ltr;font-variant-numeric:tabular-nums}
+.wo.end #woto{color:var(--ok);animation:blink .8s ease-in-out infinite alternate}
+.worb{width:min(320px,80%);height:8px;background:var(--ln);border-radius:99px;overflow:hidden}
+.worb i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width 1s linear}
+#wonextx{font-size:.88rem;color:var(--mu)}
+#wonextx b{color:var(--tx)}
+#worest .btn{width:auto;margin-top:0;padding:12px 26px}
+.wofoot{display:flex;gap:10px;flex:none;padding-top:4px}
+.wofoot button{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);font-weight:800;font-size:.9rem;cursor:pointer;transition:background .2s,border-color .2s,opacity .2s,color .2s}
+.wofoot button:hover{border-color:var(--acc);color:var(--acc)}
+.wofoot button:disabled{opacity:.35;cursor:default;color:var(--mu);border-color:var(--ln)}
+.wofin{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 8px;animation:riseIn .5s var(--e) both}
+.wofem{font-size:3.4rem;line-height:1;animation:pop .6s var(--es)}
+.wofin b{font-size:1.4rem;font-weight:900}
+.wofin p{color:var(--mu);font-size:.95rem;margin:0}
+.wofin .worow{width:100%;max-width:430px}
+/* ============ دیاگرام حرکت (SVG) ============ */
+.pose{width:100%;max-width:260px;height:auto;display:block;margin:0 auto;overflow:visible}
+.posewrap{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--ac) 12%,var(--cd2)),var(--cd2) 68%);border:1px solid color-mix(in srgb,var(--ac) 24%,var(--ln2));border-radius:20px;padding:12px;margin:8px 0 6px;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),0 10px 28px -20px var(--glow)}
+.posewrap::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.22;background-image:radial-gradient(var(--mu) .7px,transparent .7px);background-size:15px 15px;mask-image:linear-gradient(transparent,black 35%,transparent)}
+.pose{filter:drop-shadow(0 8px 10px color-mix(in srgb,var(--ac) 18%,transparent));animation:poseFloat 3.4s ease-in-out infinite}
+.plim{stroke:var(--acc);stroke-width:5;stroke-linecap:round;fill:none;filter:drop-shadow(0 1px 3px color-mix(in srgb,var(--ac) 24%,transparent))}
+.pneck{stroke:var(--acc);stroke-width:4;stroke-linecap:round;fill:none;opacity:.85}
+.phead{fill:var(--ac);stroke:var(--cd);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:headNod 2.8s ease-in-out infinite}
+.pdot{fill:var(--ac2);stroke:var(--cd);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:jointGlow 2.4s ease-in-out infinite}
+.pgnd{stroke:var(--ln);stroke-width:3;stroke-linecap:round}
+.pwall{stroke:var(--mu);stroke-width:4;stroke-linecap:round;opacity:.55}
+.pbar{stroke:var(--tx);stroke-width:3.5;stroke-linecap:round}
+.pstep{stroke:var(--mu);stroke-width:3;stroke-linecap:round;opacity:.5;stroke-dasharray:5 4;animation:arrowFlow 1.3s linear infinite}
+.pose .plim:nth-of-type(3n){transform-box:fill-box;transform-origin:center;animation:limbPulse 2.8s ease-in-out infinite}
+.pose[data-motion="pull"]{animation:poseFloat 3.2s ease-in-out infinite,pullMotion 2s ease-in-out infinite}
+.pose[data-motion="push"]{animation:poseFloat 3.2s ease-in-out infinite,pushMotion 2.2s ease-in-out infinite}
+.pose[data-motion="squat"]{animation:poseFloat 3.2s ease-in-out infinite,squatMotion 2.6s ease-in-out infinite}
+.pose[data-motion="bridge"]{animation:poseFloat 3.2s ease-in-out infinite,bridgeMotion 2.4s ease-in-out infinite}
+.pose[data-motion="calf"]{animation:poseFloat 3.2s ease-in-out infinite,calfMotion 1.8s ease-in-out infinite}
+.pose[data-motion="balance"]{animation:poseFloat 3.2s ease-in-out infinite,balanceMotion 3.2s ease-in-out infinite}
+@keyframes pullStroke{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pushStroke{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes squatStroke{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes bridgeStroke{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes calfStroke{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes balanceStroke{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
+@keyframes pullMotion{0%,100%{transform:translateY(2px)}45%{transform:translateY(-7px)}60%{transform:translateY(-5px)}}
+@keyframes pushMotion{0%,100%{transform:translateY(-2px)}45%{transform:translateY(7px)}60%{transform:translateY(5px)}}
+@keyframes squatMotion{0%,100%{transform:translateY(-2px)}45%{transform:translateY(6px)}60%{transform:translateY(4px)}}
+@keyframes bridgeMotion{0%,100%{transform:translateY(2px)}45%{transform:translateY(-5px)}60%{transform:translateY(-4px)}}
+@keyframes calfMotion{0%,100%{transform:translateY(2px)}45%{transform:translateY(-4px)}60%{transform:translateY(-3px)}}
+@keyframes balanceMotion{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.pose,.phead,.pdot,.pstep,.plim{animation:none!important}}
+.posewrap:has(.pose) .plim{transition:stroke-width .25s,filter .25s}
+.posepanel{border:1px solid color-mix(in srgb,var(--ac) 22%,var(--ln));background:color-mix(in srgb,var(--cd2) 88%,var(--ac) 12%);border-radius:18px;padding:10px 12px;margin:8px 0 6px;overflow:hidden}
+.posetitle{display:flex;align-items:center;gap:8px;font-size:.75rem;font-weight:800;color:var(--mu);padding:0 2px 6px}
+.poselive{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 35%,transparent);animation:livePulse 1.8s infinite}
+.poseloop{margin-inline-start:auto;font-size:.66rem;color:var(--acc);font-weight:700}
+.poseart{display:grid;place-items:center;min-height:128px;border-radius:12px;background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--ac) 11%,transparent),transparent 70%)}
+@keyframes livePulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.posewrap:hover .plim{stroke-width:5.8}
+.posewrap:hover .pose{filter:drop-shadow(0 10px 16px color-mix(in srgb,var(--ac) 30%,transparent))}
+@keyframes poseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes headNod{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+@keyframes limbPulse{0%,100%{opacity:.9}50%{opacity:1}}
+@keyframes jointGlow{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 4px var(--glow))}}
+@keyframes arrowFlow{to{stroke-dashoffset:-18}}
+.posebox{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.posebox .posewrap{margin:0;width:132px;flex:none}
+.posebox .pinfo{font-size:.85rem;color:var(--mu);line-height:1.8;min-width:0}
+.posebox .pinfo b{color:var(--tx);font-weight:800;display:block;margin-bottom:2px}
+/* ============ تعادل فشار بدن ============ */
+.balrow{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.balrow:last-child{margin-bottom:0}
+.balk{font-size:.76rem;font-weight:800;color:var(--mu);width:62px;flex:none}
+.balbar{flex:1;height:12px;background:var(--ln);border-radius:99px;overflow:hidden;position:relative}
+.balbar i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .7s var(--e);box-shadow:0 0 10px -2px var(--glow)}
+.balbar i.bp{background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.balbar i.bl{background:linear-gradient(90deg,var(--ac3),var(--ac2))}
+.balbar i.bc{background:linear-gradient(90deg,var(--ok),var(--ac))}
+.balp{font-family:Archivo,sans-serif;font-weight:800;font-size:.78rem;color:var(--tx);width:42px;text-align:left;flex:none;font-variant-numeric:tabular-nums}
+.balwarn{margin-top:10px;font-size:.79rem;line-height:1.8;color:var(--mu);background:color-mix(in srgb,var(--rd) 8%,transparent);border:1px solid color-mix(in srgb,var(--rd) 32%,transparent);border-radius:var(--r3);padding:9px 11px}
+.balwarn b{color:var(--rd)}
+/* ============ نقشه حرارتی ============ */
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:4px}
+.heati{aspect-ratio:1;border-radius:9px;background:var(--cd2);border:1px solid var(--ln2);display:grid;place-items:center;font-size:.64rem;color:var(--mu);font-family:Archivo,sans-serif;font-weight:800;position:relative;transition:transform .2s var(--es)}
+.heati.l1{background:color-mix(in srgb,var(--ac) 22%,var(--cd2));border-color:color-mix(in srgb,var(--ac) 34%,transparent);color:var(--tx)}
+.heati.l2{background:color-mix(in srgb,var(--ac) 48%,var(--cd2));border-color:color-mix(in srgb,var(--ac) 60%,transparent);color:var(--on-ac)}
+.heati.l3{background:var(--ac);border-color:transparent;color:var(--on-ac)}
+.heati.l4{background:var(--ac2);border-color:transparent;color:var(--on-ac)}
+.heati.wn{outline:2px solid var(--ok);outline-offset:1px}
+.heathd{display:flex;justify-content:space-between;font-size:.68rem;color:var(--mu);font-weight:700;margin-bottom:6px}
+.heatlg{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:9px;font-size:.68rem;color:var(--mu)}
+.heatlg i{width:13px;height:13px;border-radius:5px;display:inline-block;border:1px solid var(--ln2)}
+/* ============ چک‌این آمادگی ============ */
+.ckin{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ckrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px}
+.ckrow span{font-size:.86rem;font-weight:700}
+.ckopts{display:flex;gap:5px}
+.ckopt{width:42px;height:42px;border-radius:11px;border:1px solid var(--ln);background:var(--cd2);cursor:pointer;font-size:1rem;line-height:1;display:grid;place-items:center;transition:transform .18s var(--es),background .2s,border-color .2s}
+.ckopt:hover{transform:translateY(-2px)}
+.ckopt span{font-size:1.05rem;line-height:1}
+.ckopt.on{background:var(--grad);border-color:transparent;box-shadow:0 8px 20px -12px color-mix(in srgb,var(--ac) 80%,transparent)}
+.ckres{margin-top:14px;padding:12px 13px;border-radius:var(--r2);background:color-mix(in srgb,var(--ac) 9%,var(--cd2));border:1px solid color-mix(in srgb,var(--ac) 34%,transparent);font-size:.87rem;line-height:1.85}
+.ckres b{display:block;font-size:.95rem;margin-bottom:3px}
+/* ============ تاریخچه حرکت / ژورنال ============ */
+.exhist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.exhist div{background:var(--cd2);border:1px solid var(--ln2);border-radius:var(--r3);padding:8px 6px;text-align:center}
+.exhist div b{display:block;font-family:Archivo,sans-serif;font-weight:800;font-size:1.05rem;color:var(--tx);direction:ltr}
+.exhist div span{font-size:.66rem;color:var(--mu);font-weight:700}
+.minibar{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:8px}
+.minibar i{flex:1;background:color-mix(in srgb,var(--ac) 40%,transparent);border-radius:3px 3px 0 0;min-height:3px;transition:height .5s var(--e)}
+.minibar i.on{background:var(--grad)}
+.altx{font-size:.83rem;color:var(--mu);line-height:1.9}
+.altx b{color:var(--tx)}
+.moodrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.moodbtn{width:44px;height:44px;border-radius:13px;border:1px solid var(--ln);background:var(--cd2);cursor:pointer;font-size:1.25rem;display:grid;place-items:center;transition:transform .2s var(--es),background .2s,border-color .2s}
+.moodbtn:hover{transform:translateY(-2px) scale(1.05)}
+.moodbtn.on{background:var(--grad);border-color:transparent;box-shadow:0 8px 20px -12px color-mix(in srgb,var(--ac) 80%,transparent)}
+.moodlg{display:flex;gap:4px;margin-top:10px}
+.moodlg i{width:26px;height:8px;border-radius:99px;background:var(--ln)}
+.moodlg i.on{background:var(--grad)}
+/* ============ نوار برگشت ============ */
+.undobar{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--ok) 10%,var(--cd));border:1px solid color-mix(in srgb,var(--ok) 38%,transparent);border-radius:var(--r2);padding:10px 12px;margin-bottom:12px;animation:riseIn .4s var(--e) both}
+.undobar .ut{flex:1;min-width:0;font-size:.83rem;color:var(--mu)}
+.undobar .ub{border:1px solid color-mix(in srgb,var(--ok) 55%,transparent);background:none;color:var(--ok);border-radius:99px;padding:7px 14px;font-size:.8rem;font-weight:800;cursor:pointer;flex:none;transition:background .2s,color .2s,transform .15s var(--es)}
+.undobar .ub:hover{background:var(--ok);color:#fff;border-color:transparent}
+.undobar .ub:active{transform:scale(.96)}
+/* ============ چاپ ============ */
+@media print{
+  .aur,#sp,nav,#tm,.toast,.wo,.m,#md,#set,.hbtns,.wgo,.tbtns,.rbt,.dbts,.undo,.ban{display:none!important}
+  body{background:#fff;color:#000;padding:0}
+  .cd{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .tab{display:none!important}
+  .tab#plan{display:block!important}
+  .m,#md,#mb,.wo{display:none!important}
+  .today,.cd{color:#000!important;background:#fff!important}
+  .cd h2,.cd b,.cd .v,.cd .n b{color:#000!important}
+  .wu,.tag,.s,.rt{color:#222!important;border-color:#aaa!important;background:#f7f7f7!important}
+  .rv{opacity:1!important;transform:none!important}
+  h1{color:#000!important;-webkit-text-fill-color:#000!important;background:none!important}
+}
+/* ============ واکنش‌گرایی ============ */
+@media(max-width:430px){
+  h1{font-size:1.45rem}
+  .ix{display:none}
+  .ex{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"cb n n" "cb s rt";row-gap:7px;column-gap:9px;padding:11px 6px;margin:0 -6px}
+  .ex input{grid-area:cb;align-self:start;margin-top:3px}
+  .ex .n{grid-area:n}
+  .ex .s{grid-area:s;justify-self:start;padding:4px 9px;font-size:.8rem}
+  .ex .rt{grid-area:rt;justify-self:start;padding:7px 9px}
+  .ex .n b{font-size:.88rem}
+  .strip div{font-size:.66rem;padding:7px 1px}
+  .strip div b{font-size:.86rem}
+  .ring{width:90px;height:90px}
+  .mini{width:52px}
+  #tm{gap:6px;padding:10px 11px}
+  #tm output{font-size:1.3rem;min-width:66px}
+  #tm button{padding:7px 10px}
+  .tile .v{font-size:1.22rem}
+  .g3{gap:7px}
+  .g3 .tile{padding:9px 7px}
+  .g3 .tile .v{font-size:1.1rem}
+  .wrow{flex-wrap:wrap}
+  .tbtns{width:100%}
+  .trow{flex-direction:column;align-items:stretch}
+  .btn.sm{text-align:center}
+}
+@media(min-width:700px){
+  .w{padding:0 20px}
+  .cd{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="aur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="sp" aria-hidden="true"></div>
+<div class="w">
+
+<header class="hd">
+  <div class="kicker">Calisthenics Program</div>
+  <div class="hdrow">
+    <h1>برنامه کالستنیکس من</h1>
+    <div class="hbtns"><button id="thm" type="button" aria-label="تغییر حالت نمایش"></button><button id="set" type="button" aria-label="تنظیمات"></button></div>
+  </div>
+  <div class="chips">
+    <span class="chip">چهار روز در هفته</span>
+    <span class="chip">۴۵ دقیقه</span>
+    <span class="chip">فقط وزن بدن و بارفیکس</span>
+  </div>
+</header>
+
+<nav id="nv" aria-label="بخش‌ها"><i class="pill" aria-hidden="true"></i><button data-t="dash" aria-current="page">داشبورد</button><button data-t="plan">برنامه هفتگی</button><button data-t="prog">پیشرفت</button></nav>
+
+<section id="dash" class="tab on">
+<div id="bans"></div>
+<div id="undo"></div>
+<div class="cd today" id="tdy"></div>
+
+<div class="cd"><h2>این هفته</h2>
+<div class="wkrow">
+  <div class="ring">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs><linearGradient id="rgd" x1="0" y1="0" x2="1" y2="1"><stop class="gs0b" offset="0"/><stop class="gs1b" offset="1"/></linearGradient></defs>
+      <circle class="rb" cx="60" cy="60" r="52"></circle>
+      <circle class="rf" id="rg" cx="60" cy="60" r="52"></circle>
+    </svg>
+    <div class="rv2"><b id="rp">0</b><i>٪</i></div>
+  </div>
+  <div class="wktxt">
+    <p class="sub" id="pt"></p>
+    <div class="bar"><i id="pb"></i></div>
+  </div>
+</div>
+<div class="strip" id="st"></div></div>
+
+<div class="g2">
+<div class="cd"><div class="k">سطح فعلی</div><div class="v">متوسط (بازگشت از وقفه)</div></div>
+<div class="cd"><div class="k">تمرین / استراحت</div><div class="v">۴ روز / ۳ روز</div></div>
+</div>
+
+<div class="cd"><h2>مهارت‌های فعلی</h2><div class="g2" id="sk"></div></div>
+
+<div class="cd"><h2>آمار من</h2><div class="g3" id="stt"></div></div>
+
+<div class="cd"><h2>تعادل فشار بدن</h2><div id="bal"></div></div>
+
+<div class="cd"><h2>چک‌این آمادگی</h2><div id="ckin"></div></div>
+
+<div class="cd"><h2>اهداف</h2><ul class="tl">
+<li><span class="per">۸ هفته</span>Wall HSPU کامل (۱ تکرار) و ۵×۲ ماسل‌آپ تمیز</li>
+<li><span class="per">۳ ماه</span>ماسل‌آپ پیوسته ۵ تکرار و Freestanding Handstand ۳۰ ثانیه</li>
+<li><span class="per">بلندمدت</span>Tuck Front Lever، Back Lever، Planche Lean و بعد Human Flag</li>
+</ul></div>
+
+<div class="cd"><h2>ریکاوری</h2><ul class="ck">
+<li>هر ۴ هفته یک هفته سبک (Deload): ست‌ها ۲ تا، شدت ۶۰٪</li>
+<li>هر ست ۱ تا ۲ تکرار قبل از ناتوانی تمام شود</li>
+<li>نشانه خستگی زیاد: افت تکرار در دو جلسه پشت‌سر‌هم، درد مفصل، خواب بد ← یک روز استراحت اضافه کن و حجم را نصف کن</li>
+<li>هدف خواب: ۷ ساعت یا بیشتر</li>
+</ul></div>
+</section>
+
+<section id="plan" class="tab"></section>
+
+<section id="prog" class="tab">
+<div class="cd"><h2>ثبت رکورد امروز</h2>
+<div class="g2">
+<div class="fld dfield"><label for="fd">تاریخ رکورد (برای روزهای گذشته هم می‌تونی)</label><input type="date" id="fd"></div>
+<div class="fld"><label for="f1">Pull-Up</label><input type="number" id="f1" min="0" max="999" inputmode="numeric" enterkeyhint="done" autocomplete="off"></div>
+<div class="fld"><label for="f2">Push-Up</label><input type="number" id="f2" min="0" max="999" inputmode="numeric" enterkeyhint="done" autocomplete="off"></div>
+<div class="fld"><label for="f3">Handstand (ثانیه)</label><input type="number" id="f3" min="0" max="9999" inputmode="numeric" enterkeyhint="done" autocomplete="off"></div>
+<div class="fld"><label for="f4">Muscle-Up</label><input type="number" id="f4" min="0" max="999" inputmode="numeric" enterkeyhint="done" autocomplete="off"></div>
+</div>
+<div class="hintc" id="fnote"></div>
+<button class="btn" id="sv">ثبت</button></div>
+
+<div class="cd"><h2>وزن بدن</h2>
+<div class="wrow">
+<div class="fld" style="flex:1;min-width:0"><label for="fw">وزن (کیلوگرم)</label><input type="number" id="fw" min="20" max="300" step="0.1" inputmode="decimal" enterkeyhint="done" autocomplete="off"></div>
+<button class="btn inline" id="ws">ثبت وزن</button>
+</div>
+<div id="wtv"></div></div>
+
+<div class="cd"><h2>بهترین رکوردها (PR)</h2><div class="g2" id="pr"></div></div>
+
+<div class="cd"><h2>روند پیشرفت</h2><div class="ch" id="ch"></div></div>
+
+<div class="cd"><h2>نقشه حرارتی تمرین</h2><div id="heat"></div></div>
+
+<div class="cd"><h2>حال جلسات اخیر</h2><div id="mood"></div></div>
+
+<div class="cd"><h2>تاریخچه</h2><div class="tw"><table id="hs"></table></div></div>
+</section>
+
+</div>
+
+<div class="wo" id="wo" role="dialog" aria-label="حالت تمرین"></div>
+<div class="m" id="md"><div class="b" id="mb"></div></div>
+<div class="toast" id="ts" role="status" aria-live="polite"></div>
+<div id="tm"><span class="k">استراحت</span><output id="to">00:00</output><button data-s="60">60</button><button data-s="90">90</button><button data-s="120">120</button><button data-s="150">150</button><button id="tx">توقف</button></div>
+
+<script>
+const S={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const E={
+wallhs:['Wall Handstand Hold','هندستند کنار دیوار','شانه، تریسپس، مرکز بدن','شکم رو به دیوار، بدن یک خط صاف، شانه‌ها را به سمت گوش‌ها فشار بده. اشتباه رایج: گود شدن کمر.','۴×۴۵ث شد ← Shoulder Tap ← ۳ث دور از دیوار'],
+pike:['Pike Push-Up','پوش‌آپ پایک','شانه، تریسپس','باسن بالا، دست‌ها کمی جلوتر از شانه؛ سر را بین دست‌ها پایین بیاور. اشتباه رایج: باز شدن آرنج‌ها.','۳×۱۲ شد ← پاها را روی پله بالا ببر'],
+hspuneg:['Wall HSPU Negative','فرود کنترل‌شده هندستند پوش‌آپ','شانه، تریسپس','در هندستند دیوار، ۳ تا ۴ ثانیه آرام پایین بیا تا سر به زمین برسد. اشتباه رایج: سقوط سریع.','۴×۵ شد ← Partial HSPU ← HSPU کامل'],
+pseudo:['Pseudo Planche Push-Up','پوش‌آپ با دست‌های عقب','شانه جلویی، سینه، مچ','انگشت‌ها به سمت پا، شانه‌ها جلوتر از دست‌ها، بدن صاف. اشتباه رایج: باز شدن آرنج.','۳×۱۰ شد ← شانه‌ها بیشتر به جلو'],
+hollow:['Hollow Body Hold','نگه‌داشتن حالت هالو','مرکز بدن','کمر چسبیده به زمین، دست و پا دراز و بالاتر از زمین. اشتباه رایج: جدا شدن کمر از زمین.','۳×۶۰ث شد ← Hollow Rock'],
+scap:['Scapular Pull-Up','کشش کتف روی بارفیکس','کتف، پشت شانه','آویزان با آرنج صاف؛ فقط کتف‌ها را پایین و عقب بکش. اشتباه رایج: خم کردن آرنج.','۳×۱۲ با مکث ۲ثانیه'],
+explpull:['Explosive Pull-Up','بارفیکس انفجاری','لت، بازو، شانه خلفی','سریع بالا بیا تا سینه به میله برسد، آرام پایین برو. اشتباه رایج: تاب دادن پاها.','۵×۴ شد ← Chest-to-Bar ثابت'],
+mutrans:['Muscle-Up Transition Drill','تمرین گذار ماسل‌آپ','لت، سینه، تریسپس','با پرش کوچک، مچ‌ها را سریع بچرخان و سینه را روی میله بیاور. اشتباه رایج: دور بودن دست‌ها از بدن.','۴×۳ ← فرود کنترل‌شده (Negative) ← ماسل‌آپ کامل'],
+chin:['Chin-Up','چین‌آپ','بای‌سپس، لت','کف دست‌ها به سمت صورت، چانه بالای میله، پایین تا آرنج کامل صاف. اشتباه رایج: دامنه ناقص.','۳×۱۲ شد ← پایین رفتن ۳ثانیه‌ای'],
+hangleg:['Hanging Leg Raise','بالا آوردن پا در آویز','شکم، جلوی ران','بدون تاب، پاها را تا ارتفاع کمر یا بالاتر ببر. اشتباه رایج: استفاده از تاب.','Knee Raise ← پای صاف ← Toes-to-Bar'],
+split:['Split Squat','اسکوات قدمی تک‌پا','چهارسر، باسن','قدم بلند، زانوی عقب آرام تا نزدیک زمین، زانوی جلو در راستای پنجه. اشتباه رایج: خم شدن زانو به داخل.','۴×۱۲ شد ← Bulgarian با پله یا صندلی محکم'],
+jump:['Jump Squat','پرش اسکوات','چهارسر، باسن، ساق','پایین کنترل‌شده، پرش انفجاری، فرود نرم. اشتباه رایج: فرود سفت.','۳×۱۰ شد ← Tuck Jump'],
+shrimp:['Assisted Shrimp Squat','اسکوات شریمپ با کمک','چهارسر، باسن','با یک دست دیوار را بگیر، پای عقب را بالا نگه‌دار و آرام پایین برو تا زانو زمین را لمس کند.','۳×۶ شد ← بدون کمک'],
+glute:['Single-Leg Glute Bridge','پل باسن تک‌پا','باسن، همسترینگ','پاشنه روی زمین، باسن را بالا ببر و ۱ثانیه نگه‌دار، لگن صاف. اشتباه رایج: چرخش لگن.','۳×۱۵ شد ← پا را روی پله ببر'],
+calf:['Single-Leg Calf Raise','ساق پا تک‌پا','ساق','روی لبه پله، کامل بالا و پایین با مکث ۱ثانیه‌ای بالا.','۳×۲۰ شد ← تمپو ۳ثانیه'],
+lsit:['Tuck L-Sit','ال‌سیت جمع (روی زمین)','شکم، جلوی ران، تریسپس','دست‌ها کنار باسن، شانه‌ها پایین، باسن و پاها از زمین جدا. اشتباه رایج: بالا آمدن شانه‌ها به سمت گوش.','۴×۱۵ث شد ← یک پا دراز ← هر دو پا دراز'],
+sideplank:['Side Plank','پلانک بغل','مایل‌ها، کمر','بدن از سر تا پا یک خط، لگن بالا. اشتباه رایج: افتادن لگن.','۳×۴۵ث ← پای بالایی بالا'],
+freehs:['Freestanding Handstand Practice','تمرین هندستند آزاد','شانه، مچ، مرکز بدن','با Kick-Up نرم بالا برو، بدن را صاف کن و با انگشت‌ها تعادل بگیر (در حیاط روی سطح صاف). اشتباه رایج: گود شدن کمر.','۶×۳۰ث شد ← جابه‌جایی وزن و چرخش'],
+mu:['Muscle-Up','ماسل‌آپ','لت، سینه، تریسپس','تکرار کم و باکیفیت: بارفیکس انفجاری، گذار سریع، پرس بالای میله. کمتر از ۲ تکرار بعد از افت فرم، ست را تمام کن.','۵×۲ ← ۵×۳ ← پیوسته'],
+pullup:['Pull-Up','بارفیکس','لت، بازو، کتف','کنترل‌شده بالا برو، از تاب دادن بدن جلوگیری کن، پایین را کامل انجام بده.','۳×۱۰ شد ← مکث بالا ۲ثانیه'],
+pushup:['Push-Up (Tempo)','پوش‌آپ آهسته','سینه، شانه، تریسپس','۳ثانیه پایین، ۱ثانیه مکث، بالا. بدن صاف. اشتباه رایج: افتادن کمر.','۳×۲۰ شد ← Archer Push-Up'],
+tuckfl:['Tuck Front Lever Hold','فرانت لور جمع','لت، شکم، شانه','آویزان، کتف‌ها پایین، زانوها به سینه، کمر صاف و موازی زمین. اشتباه رایج: خم شدن آرنج.','۴×۱۰ث شد ← Advanced Tuck ← یک پا دراز'],
+lean:['Planche Lean','لین پلانش','شانه جلویی، مچ، شکم','حالت پوش‌آپ، شانه‌ها جلوتر از دست‌ها، بدن صاف و سفت.','۳×۲۰ث شد ← Tuck Planche']
+};
+const P=[
+{id:'A',d:'شنبه',f:'Push + هندستند',sk:'اولویت ۱: Handstand Push-Up',w:'چرخش مچ، دایره شانه، Scapular Push-Up، ۲ ست سبک Pike',x:[['wallhs','4×30–40s',90],['pike','3×8–12',90],['hspuneg','4×3–5',120],['pseudo','3×8–10',90],['hollow','3×45–60s',60]]},
+{id:'B',d:'دوشنبه',f:'Pull + ماسل‌آپ',sk:'اولویت ۲: Muscle-Up',w:'آویز، چرخش شانه، ۲ ست بارفیکس سبک (۴ تکرار)',x:[['scap','2×8',45],['explpull','5×3–4',150],['mutrans','4×3',120],['chin','3×8–10',120],['hangleg','3×8–10',75]]},
+{id:'C',d:'چهارشنبه',f:'پا + مرکز بدن',sk:'پایه قدرت: Shrimp و L-Sit',w:'چرخش لگن، Cat-Cow، ۲ ست اسکوات سبک، مچ پا',x:[['split','4×10 هر پا',90],['jump','3×8',90],['shrimp','3×5 هر پا',90],['glute','3×12 هر پا',60],['calf','3×15 هر پا',45],['lsit','4×10–15s',75],['sideplank','2×30s',45]]},
+{id:'D',d:'جمعه',f:'مهارت + بالاتنه',sk:'Handstand آزاد، Muscle-Up، Front Lever',w:'مچ، شانه، Scapular Pull-Up، ۲ ست Hollow سبک',x:[['freehs','6×20–30s',60],['mu','5×1–2',150],['tuckfl','4×8–12s',90],['pullup','3×8',120],['pushup','3×12–15',75],['lean','3×15–20s',60]]}
+];
+const WD={6:'A',1:'B',3:'C',5:'D'},NM=['ی','د','س','چ','پ','ج','ش'],FN=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+const $=s=>document.querySelector(s),$$=s=>Array.prototype.slice.call(document.querySelectorAll(s));
+let done=S.get('done',{}),log=S.get('log',[]);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pad2=n=>String(n).padStart(2,'0');
+const pick=(v,d)=>v===undefined||v===null?d:v;
+
+/* ---------- کلید هفته: شنبهٔ همین هفته ---------- */
+function weekStart(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+1)%7));return x}
+const keyOf=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+let wk=keyOf(weekStart(new Date()));
+/* فرمول نسخه قدیمی (طبق نسخه پشتیبان) — برای مهاجرت تیک‌های قدیمی */
+function legacyWk(d){const s=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-'+Math.ceil(((d-s)/864e5+s.getDay()+1)/7)}
+/* کلیدهای قدیمی که ممکن بود برای روزهای هفتهٔ جاری استفاده شوند (روش قبلی به ساعت روز هم حساس بود) */
+function legacyKeysOfWeek(){
+  const set={},st=weekStart(new Date());
+  for(let i=0;i<7;i++){
+    const d0=new Date(st);d0.setDate(st.getDate()+i);d0.setHours(0,0,0,0);
+    const d1=new Date(d0);d1.setHours(23,59,59,999);
+    set[legacyWk(d0)]=1;set[legacyWk(d1)]=1;
+  }
+  return Object.keys(set);
+}
+/* مهاجرت تیک‌های ذخیره‌شده با کلید قدیمی (روش قدیمی کلید هفته را وسط هفته و حتی با ساعت روز عوض می‌کرد) */
+(function migrate(){
+  if(S.get('wk2',0))return;
+  const curs=legacyKeysOfWeek();
+  const nd={};let moved=0;
+  for(const k in done){
+    const p=k.split('|')[0],rest=k.slice(p.length);
+    if(curs.indexOf(p)>-1){if(done[k]){nd[wk+rest]=true;moved++}}
+    else nd[k]=done[k];
+  }
+  done=nd;S.set('done',done);S.set('wk2',1);
+  if(moved)setTimeout(()=>toast('تیک‌های این هفته منتقل شد'),900);
+})();
+/* پاک‌سازی کلیدهای هفته‌های قدیمی */
+function pruneDone(){
+  const p=wk+'|';const nd={};let ch=false;
+  for(const k in done){if(k.indexOf(p)===0)nd[k]=done[k];else ch=true}
+  if(ch){done=nd;S.set('done',done)}
+}
+function checkWeek(){
+  const n=keyOf(weekStart(new Date()));
+  if(n!==wk){wk=n;pruneDone();plan();reveal($('#plan'));dash();if(woOpen)woRender()}
+}
+
+/* ---------- کمکی‌ها ---------- */
+function set(el,html){if(el&&el.innerHTML!==html)el.innerHTML=html}
+function countUp(el,to,dur,fmtFn){
+  if(!el)return;
+  fmtFn=fmtFn||String;
+  const from=typeof el.__cv==='number'?el.__cv:0;
+  el.__cv=to;
+  if(RM||!isFinite(to)){el.textContent=fmtFn(to);return}
+  const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmtFn(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+function burst(host,n,r0,r1,hostEl){
+  if(RM||!host)return;
+  const p=document.createElement('span');p.className='burst';
+  const src=hostEl||host.querySelector('input');
+  if(src){p.style.left=(src.offsetLeft+src.offsetWidth/2)+'px';p.style.top=(src.offsetTop+src.offsetHeight/2)+'px'}
+  const cols=['var(--ac)','var(--ac2)','var(--ac3)'];
+  let h='';for(let i=0;i<n;i++){const a=Math.round(Math.random()*360),r=r0+Math.round(Math.random()*(r1-r0));h+='<i style="--a:'+a+'deg;--r:'+r+'px;--dl:'+((i%5)*14)+'ms;background:'+cols[i%3]+'"></i>'}
+  p.innerHTML=h;host.appendChild(p);setTimeout(()=>p.remove(),950);
+}
+function bump(el){if(!el||RM)return;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+/* ظاهر شدن نرم کارت‌ها با اسکرول (بدون وابستگی به IntersectionObserver تا هرگز پنهان نماند) */
+function revealCheck(){
+  const vh=window.innerHeight||800;
+  $$('.rv:not(.in)').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.height>0&&r.top<vh*.96&&r.bottom>-40)el.classList.add('in');
+  });
+}
+function reveal(scope){
+  const els=(scope||document).querySelectorAll('.cd:not(.rv)');
+  els.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(Math.min(i%6,5)*.05)+'s')});
+  requestAnimationFrame(revealCheck);
+}
+function animNums(scope){
+  (scope||document).querySelectorAll('[data-num]').forEach(el=>{
+    const v=+el.dataset.num;if(isFinite(v))countUp(el,v,650,fa);
+  });
+}
+
+/* ---------- توست ---------- */
+let tOut=0;
+function toast(m,warn){
+  const el=$('#ts');el.textContent=m;el.classList.toggle('warn',!!warn);
+  el.classList.add('on');clearTimeout(tOut);tOut=setTimeout(()=>el.classList.remove('on'),2400);
+}
+
+/* ---------- برنامه هفتگی ---------- */
+function plan(){
+  $('#plan').innerHTML=`<div class="cd rrow"><div><b>ریست تیک‌های هفته</b><span>برای شروع هفته جدید — تمام تیک‌های این هفته پاک می‌شود</span></div><button class="rbt" id="rbt" type="button">ریست تیک‌ها</button></div>`+P.map(p=>{
+const tot=p.x.length,dn=p.x.filter(a=>done[wk+'|'+p.id+'|'+a[0]]).length,pcv=tot?Math.round(dn/tot*100):0;
+return `<article class="cd day${dn===tot?' done':''}" id="d${p.id}">
+<div class="dh"><span class="bdg">${p.id}</span>
+<div class="dt"><h2>${p.d} <span class="fx">· ${p.f}</span></h2><span class="tag">۴۵ دقیقه</span></div>
+<div class="dp"><span class="dpc">${dn}/${tot}</span><span class="mini"><i style="width:${pcv}%"></i></span></div></div>
+<div class="wu"><b>گرم‌کردن:</b> ${p.w}</div>
+<div class="wu">${p.sk}</div>
+${p.x.map(([k,sr,r],i)=>{const id=wk+'|'+p.id+'|'+k;return `<div class="ex${done[id]?' d':''}" style="--i:${i}"><input type="checkbox" data-id="${id}" ${done[id]?'checked':''} aria-label="انجام شد: ${E[k][0]}"><span class="ix">${String(i+1).padStart(2,'0')}</span><div class="n" data-k="${k}" role="button" tabindex="0" aria-label="توضیح ${E[k][0]}"><b>${E[k][0]}</b><em>${E[k][1]}</em></div><span class="s">${sr}</span><button class="rt" data-s="${r}" aria-label="تایمر استراحت ${r} ثانیه"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M9.2 2.5h5.6M12 10v3.5l2.3 1.6"/></svg>${r}s</button></div>`}).join('')}
+<button class="btn wgo" data-wgo="${p.id}" type="button">▶ شروع تمرین</button>
+</article>`}).join('');
+}
+
+/* ---------- کارت امروز ---------- */
+function today(t){
+const el=$('#tdy'),tid=WD[t];
+if(tid){
+const p=P.find(x=>x.id===tid);
+set(el,`<div class="tk">امروز · ${FN[t]}</div><div class="trow"><div><div class="th">${p.f}</div><div class="ts">${p.sk}</div></div><div class="tbtns"><button class="btn sm" data-wgo="${tid}">▶ شروع تمرین</button><button class="btn sm ghost" data-go="d${tid}">برنامه</button></div></div>`);
+}else{
+let nx=-1;for(let k=1;k<=7;k++){const d=(t+k)%7;if(WD[d]){nx=d;break}}
+const np=nx>=0?P.find(x=>x.id===WD[nx]):null;
+set(el,`<div class="tk">امروز · ${FN[t]} · روز استراحت</div><div class="trow"><div><div class="th">ریکاوری، بخشی از تمرین است</div><div class="ts">${np?'جلسه بعد: '+np.d+' · '+np.f:'جلسه‌ای در این هفته نمانده'}</div></div></div>`);
+}}
+
+/* ---------- داشبورد ---------- */
+function dash(){
+const tot=P.reduce((a,p)=>a+p.x.length,0),dn=Object.keys(done).filter(k=>k.indexOf(wk+'|')===0&&done[k]).length,pc=tot?Math.round(dn/tot*100):0;
+$('#pb').style.width=pc+'%';$('#pt').textContent=fa(dn)+' از '+fa(tot)+' حرکت این هفته ('+fa(pc)+'٪)';
+const rg=$('#rg');if(rg)rg.style.strokeDashoffset=(326.73*(1-pc/100)).toFixed(1);
+countUp($('#rp'),pc,800,fa);
+const t=new Date().getDay(),st=$('#st');
+if(st.dataset.d!==String(t)){st.dataset.d=String(t);
+  st.innerHTML=[6,0,1,2,3,4,5].map(i=>`<div class="${WD[i]?'t':''}${i===t?' now':''}">${FN[i].slice(0,4)}<br><b>${WD[i]||'—'}</b></div>`).join('');
+}
+const L=log[log.length-1]||{};
+set($('#sk'),[['Pull-Up',pick(L.a,12)],['Push-Up',pick(L.b,'25–30')],['Wall Handstand',pick(L.c,45)+'s'],['Muscle-Up',pick(L.d,3)]].map(a=>`<div class="tile"><div class="k" style="direction:ltr;text-align:right">${a[0]}</div><div class="v">${a[1]}</div></div>`).join(''));
+today(t);stats();banners();balance();
+}
+
+/* ---------- پیشرفت ---------- */
+function chart(){
+const el=$('#ch');
+if(log.length<2){set(el,'<p class="empty">برای دیدن نمودار پیشرفت، حداقل ۲ رکورد ثبت کن.</p>');return}
+const pts=log.slice(-12),W=320,H=152,PL=26,PR=12,PT=18,PB=24,vals=[];
+pts.forEach(l=>{vals.push(+l.a||0,+l.b||0)});
+const mx=Math.max.apply(null,vals)||1;
+const X=i=>PL+(pts.length>1?i*(W-PL-PR)/(pts.length-1):(W-PL-PR)/2);
+const Y=v=>H-PB-(v/mx)*(H-PT-PB);
+const path=k=>pts.map((l,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(+l[k]||0).toFixed(1)).join(' ');
+const grid=[0,.5,1].map(f=>`<line class="grid" x1="${PL}" y1="${(H-PB-f*(H-PT-PB)).toFixed(1)}" x2="${W-PR}" y2="${(H-PB-f*(H-PT-PB)).toFixed(1)}"/>`).join('');
+const yl=`<text class="ax" x="4" y="${(H-PB+3).toFixed(1)}" text-anchor="start">0</text><text class="ax" x="4" y="${(PT+8).toFixed(1)}" text-anchor="start">${mx}</text>`;
+const step=Math.max(1,Math.ceil(pts.length/4));
+const xl=pts.map((l,i)=>((i%step===0)||i===pts.length-1)?`<text class="ax" x="${X(i).toFixed(1)}" y="${H-6}" text-anchor="middle">${(l.t||'').slice(0,5)||(i+1)}</text>`:'').join('');
+const last=pts.length-1;
+const pa=`${path('a')} L ${X(last).toFixed(1)},${(H-PB).toFixed(1)} L ${X(0).toFixed(1)},${(H-PB).toFixed(1)} Z`;
+set(el,`<div class="chbox"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار روند رکوردها (Pull-Up و Push-Up)">
+<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop class="gs0" offset="0"/><stop class="gs1" offset="1"/></linearGradient></defs>
+${grid}${yl}${xl}<path class="areaa" d="${pa}"/><path class="lineb" d="${path('b')}"/><path class="linea" d="${path('a')}"/>
+<circle class="dotb" cx="${X(last).toFixed(1)}" cy="${Y(+pts[last].b||0).toFixed(1)}" r="4"><title>Push-Up: ${+pts[last].b||0}</title></circle>
+<circle class="dota" cx="${X(last).toFixed(1)}" cy="${Y(+pts[last].a||0).toFixed(1)}" r="4"><title>Pull-Up: ${+pts[last].a||0}</title></circle>
+</svg></div><div class="lgd"><span class="lg a">Pull-Up</span><span class="lg b">Push-Up</span></div>`);
+if(!RM)$$('#ch path.linea,#ch path.lineb').forEach((p,i)=>{
+  const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+  p.style.animation='draw .95s cubic-bezier(.4,0,.2,1) '+(i*.12)+'s forwards';
+});
+}
+function prog(){
+const mx=k=>log.length?Math.max.apply(null,log.map(l=>+l[k]||0)):0;
+set($('#pr'),[['Pull-Up','a'],['Push-Up','b'],['Handstand (s)','c'],['Muscle-Up','d']].map(a=>`<div class="tile"><div class="k" style="direction:ltr;text-align:right">${a[0]}</div><div class="v" data-num="${mx(a[1])}">${mx(a[1])}</div></div>`).join(''));
+animNums($('#pr'));
+const rows=log.length?log.map((l,i)=>({l:l,i:i})).slice(-8).reverse():[];
+set($('#hs'),'<thead><tr><th>Date</th><th>Pull</th><th>Push</th><th>HS</th><th>MU</th><th aria-label="حذف"></th></tr></thead><tbody>'+(rows.length?rows.map(r=>`<tr><td>${r.l.t}</td><td>${r.l.a||0}</td><td>${r.l.b||0}</td><td>${r.l.c||0}</td><td>${r.l.d||0}</td><td><button class="dlr" data-del="${r.i}" aria-label="حذف رکورد ${r.l.t}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M10 7V4.8h4V7M8.2 7l.8 12h6l.8-12"/></svg></button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">هنوز رکوردی ثبت نکرده‌ای — اولین رکوردت را وارد کن.</td></tr>')+'</tbody>');
+chart();heat();moodUI();
+}
+
+/* ---------- تایمر استراحت ---------- */
+let iv=0,left=0,tt=0;
+function setTp(v){const tm=$('#tm');tm.classList.add('nopr');tm.style.setProperty('--tp',v+'%');void tm.offsetWidth;tm.classList.remove('nopr')}
+let ac=null;
+function beep(){
+  if(!snd)return;
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    if(!ac){ac=new C()}
+    if(ac.state==='suspended')try{ac.resume()}catch(e){}
+    [0,.22,.44].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='sine';o.frequency.value=i===2?1320:880;const t0=ac.currentTime+d;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.25,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+.18);o.start(t0);o.stop(t0+.2)});
+  }catch(e){}
+}
+function stopTimer(showZero){
+  clearInterval(iv);iv=0;$('#tm').classList.remove('end','run');
+  document.querySelectorAll('#tm button[data-s]').forEach(x=>x.classList.remove('on'));
+  if(showZero){$('#to').textContent='00:00';setTp(0)}
+  woHoldEnd=0;woSyncRest();
+}
+function tick(){
+  left--;
+  const o=$('#to');o.textContent=fmt(Math.max(left,0));
+  if(!RM){o.classList.remove('tk');void o.offsetWidth;o.classList.add('tk')}
+  $('#tm').style.setProperty('--tp',(tt?Math.max(left,0)/tt*100:0)+'%');
+  if(woOpen){const wo1=$('#woto');if(wo1)wo1.textContent=fmt(Math.max(left,0));const wb1=$('#worb');if(wb1)wb1.style.width=(tt?Math.max(left,0)/tt*100:0)+'%'}
+  if(left<=0){
+    clearInterval(iv);iv=0;$('#tm').classList.remove('run');$('#tm').classList.add('end');
+    document.querySelectorAll('#tm button[data-s]').forEach(x=>x.classList.remove('on'));
+    try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+    beep();toast('استراحت تمام شد — برو سراغ ست بعدی');
+    if(woOpen){woHoldEnd=1;$('#wo').classList.add('end');woSyncRest()}
+  }
+}
+function timer(s){
+  clearInterval(iv);left=+s;tt=+s;$('#tm').classList.remove('end');$('#tm').classList.add('run');
+  document.querySelectorAll('#tm button[data-s]').forEach(x=>x.classList.toggle('on',+x.dataset.s===+s));
+  $('#to').textContent=fmt(left);setTp(100);
+  iv=setInterval(tick,1000);
+  woHoldEnd=0;$('#wo').classList.remove('end');woSyncRest();
+}
+
+/* ---------- مودال ---------- */
+let lastFocus=null;
+function openM(html){
+  lastFocus=document.activeElement;
+  $('#mb').innerHTML=html;$('#md').classList.add('on');document.body.classList.add('lock');
+  requestAnimationFrame(()=>{const c=$('#cl');if(c)c.focus()});
+}
+function closeM(){
+  const m=$('#md');
+  if(!m.classList.contains('on'))return;
+  m.classList.remove('on');document.body.classList.remove('lock');
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+/* کشیدن به پایین برای بستن */
+(function(){
+  const m=$('#md'),b=$('#mb');let y0=0,dy=0,act=false;
+  const down=e=>{if(RM||e.target.closest('button,input,a'))return;act=true;y0=e.clientY;dy=0;b.style.transition='none'};
+  const move=e=>{if(!act)return;dy=Math.max(0,e.clientY-y0);b.style.transform='translateY('+dy+'px)';b.style.opacity=String(Math.max(.4,1-dy/420))};
+  const up=()=>{if(!act)return;act=false;b.style.transition='';b.style.transform='';b.style.opacity='';if(dy>90)closeM()};
+  m.addEventListener('pointerdown',down);window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+})();
+
+/* ---------- حالت نمایش ---------- */
+const TH={
+auto:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>',
+dark:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>',
+light:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>'};
+const THN={auto:'خودکار',dark:'شب',light:'روز'};
+let mode=S.get('mode','auto');
+const sysDark=window.matchMedia?matchMedia('(prefers-color-scheme:dark)'):null;
+function effDark(){const t=document.documentElement.getAttribute('data-theme');if(t==='dark')return true;if(t==='light')return false;return !!(sysDark&&sysDark.matches)}
+function syncMeta(){const el=document.getElementById('tc');if(el)el.setAttribute('content',effDark()?'#05070e':'#eef1f9')}
+function applyTh(m,anim){
+const r=document.documentElement;
+if(anim&&!RM){r.classList.add('theming');clearTimeout(applyTh._t);applyTh._t=setTimeout(()=>r.classList.remove('theming'),460)}
+if(m==='dark')r.setAttribute('data-theme','dark');else if(m==='light')r.setAttribute('data-theme','light');else r.removeAttribute('data-theme');
+S.set('mode',m);syncMeta();
+const bt=$('#thm');if(bt){bt.innerHTML=TH[m]||TH.auto;bt.setAttribute('aria-label','حالت نمایش: '+THN[m])}
+}
+if(sysDark&&sysDark.addEventListener)sysDark.addEventListener('change',()=>{if(mode==='auto')syncMeta()});
+
+/* ---------- پالت‌های رنگی ---------- */
+const PALS={aurora:{n:'آرورا',a:'#2fd6ff',b:'#8b6bff'},neon:{n:'نئون',a:'#4dff88',b:'#b6ff3d'},fire:{n:'آتش',a:'#ff9f1a',b:'#ff5d6d'},candy:{n:'آب‌نبات',a:'#ff6bd6',b:'#a78bfa'}};
+function applyPal(pal){
+  const r=document.documentElement;
+  if(pal&&pal!=='aurora'&&PALS[pal])r.setAttribute('data-pal',pal);else r.removeAttribute('data-pal');
+  S.set('pal',pal&&PALS[pal]?pal:'aurora');
+}
+let autoT=S.get('autoT',1),snd=S.get('snd',1);
+let sess=S.get('sess',[]),wt=S.get('wt',[]),hist=S.get('hist',{}),moods=S.get('moods',[]),cks=S.get('cks',[]);
+const isoToGB=v=>{if(!v)return '';const a=String(v).split('-');return a.length===3?a[2]+'/'+a[1]+'/'+a[0]:''};
+const gbToIso=gb=>{const a=String(gb).split('/');return a.length===3?a[2]+'-'+a[1]+'-'+a[0]:''};
+const dnum=s=>{const a=String(s).split('/').map(Number);return (a[2]||0)*10000+(a[1]||0)*100+(a[0]||0)};
+function restOf(id){const q=String(id).split('|');const d=P.find(x=>x.id===q[1]);if(!d)return 0;const a=d.x.find(y=>y[0]===q[2]);return a?a[2]:0}
+function startKeyOf(){
+  let ts=Infinity;
+  if(log.length&&log[0].ts)ts=Math.min(ts,log[0].ts);
+  if(sess.length&&sess[0].ts)ts=Math.min(ts,sess[0].ts);
+  return keyOf(weekStart(isFinite(ts)?new Date(ts):new Date()));
+}
+function recordSession(dayId){
+  const tk=keyOf(new Date());
+  if(sess.some(s=>s.t===tk&&s.d===dayId))return;
+  sess.push({t:tk,d:dayId,ts:Date.now(),s:(woOpen&&woT0)?Math.round((Date.now()-woT0)/1000):0});
+  if(sess.length>800)sess=sess.slice(-800);
+  S.set('sess',sess);
+}
+const ALTS={pullup:['Scapular Pull-Up','کشش کتف روی بارفیکس — اگر بارفیکس کامل سخته'],explpull:['Chin-Up','چین‌آپ — کشش آرام‌تر با تمرکز روی لت'],mu:['Pull-Up + کشش منفی','اگر گذار ماسل‌آپ هنوز کامل نیست'],pike:['Pseudo Planche Push-Up','پوش‌آپ با دست‌های عقب — سخت‌تر از پایک'],hspuneg:['Wall Handstand Hold','هندستند دیواری — پایه‌ی ساختنش'],freehs:['Wall Handstand Hold','اول هندستند دیواری رو کامل کن'],tuckfl:['Scapular Pull-Up','کشش کتف — پایه‌ی فرانت‌لور'],lean:['Pseudo Planche Push-Up','پوش‌آپ دست‌عقب — اولین گام لین‌پلانش'],lsit:['Hollow Body Hold','هالو — تقویت مرکز بدن برای ال‌سیت'],sideplank:['Hollow Body Hold','هالو — برای تقویت خط میانی'],hangleg:['Knee Raise','بالا آوردن زانو — نسخه آسان‌تر'],split:['Single-Leg Glute Bridge','پل باسن تک‌پا'],jump:['Bodyweight Squat','اسکوات ساده'],shrimp:['Split Squat','اسکوات قدمی — نسخه ساده‌تر'],glute:['Bodyweight Squat','اسکوات ساده'],calf:['Bodyweight Squat','اسکوات ساده']};
+function exInfo(k){
+  const x=E[k],pose=poseOf(k),h=histBlock(k),alt=ALTS[k];
+  return `<div class="grab"></div><button class="x" id="cl">بستن</button><h3>${x[0]}</h3><p class="fa">${x[1]}</p>
+${pose?`<div class="posewrap">${pose}</div>`:''}
+<div class="l">عضلات درگیر</div><div class="chips">${x[2].split('،').map(m=>`<span class="chip">${m.trim()}</span>`).join('')}</div>
+<div class="l">نحوه اجرا</div><p>${x[3]}</p>
+<div class="l">پیشرفت</div><p>${x[4]}</p>
+${h?`<div class="l">تاریخچه این حرکت</div>${h}`:''}
+${alt?`<div class="l">جایگزین‌ها</div><p class="altx"><b>${alt[0]}</b> — ${alt[1]}</p>`:''}`;
+}
+
+
+/* ---------- دیاگرام‌های تصویری حرکات (SVG آفلاین) ---------- */
+const SVG=(inner,vb)=>`<svg class="pose" viewBox="${vb}" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">${inner}</svg>`;
+/* اسکلت: head=[x,y] · torso=[[شانه],[باسن]] · arms=[[شانه],[آرنج],[دست]] · legs=[[باسن],[زانو],[پا]] */
+function skel(s){
+  let inner='',xs=[],ys=[];
+  const seg=(a,b,cls)=>{inner+=`<line class="${cls||'plim'}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;xs.push(a[0],b[0]);ys.push(a[1],b[1])};
+  const dot=(p,r)=>{inner+=`<circle class="pdot" cx="${p[0]}" cy="${p[1]}" r="${r||3.4}"/>`;xs.push(p[0]-r,p[0]+r);ys.push(p[1]-r,p[1]+r)};
+  (s.arms||[]).forEach(a=>{seg(a[0],a[1]);seg(a[1],a[2]);dot(a[2],3.6)});
+  (s.legs||[]).forEach(l=>{seg(l[0],l[1]);seg(l[1],l[2]);dot(l[2],3.2)});
+  if(s.torso){seg(s.torso[0],s.torso[1])}
+  if(s.head&&s.torso){seg(s.head,s.torso[0],'pneck')}
+  if(s.head){const h=s.head,r=s.hr||6.4;inner+=`<circle class="phead" cx="${h[0]}" cy="${h[1]}" r="${r}"/>`;xs.push(h[0]-r,h[0]+r);ys.push(h[1]-r,h[1]+r)}
+  if(s.wall){inner+=`<line class="pwall" x1="${s.wall}" y1="4" x2="${s.wall}" y2="94"/>`;xs.push(s.wall);ys.push(4,94)}
+  if(s.bar){inner+=`<line class="pbar" x1="10" y1="${s.bar}" x2="90" y2="${s.bar}"/>`;xs.push(10,90);ys.push(s.bar)}
+  if(s.ground!==false){inner+='<line class="pgnd" x1="8" y1="92" x2="92" y2="92"/>';xs.push(8,92);ys.push(92)}
+  if(s.step){inner+=`<line class="pgnd" x1="${s.step[0]}" y1="${s.step[1]}" x2="${s.step[2]}" y2="${s.step[1]}"/><line class="pgnd" x1="${s.step[2]}" y1="${s.step[1]}" x2="${s.step[2]}" y2="92"/>`;xs.push(s.step[0],s.step[2]);ys.push(s.step[1],92)}
+  if(s.arrow){inner+=`<line class="pstep" x1="${s.arrow[0]}" y1="${s.arrow[1]}" x2="${s.arrow[0]}" y2="${s.arrow[2]}"/><line class="pstep" x1="${s.arrow[0]-4}" y1="${s.arrow[2]+6}" x2="${s.arrow[0]}" y2="${s.arrow[2]}"/><line class="pstep" x1="${s.arrow[0]+4}" y1="${s.arrow[2]+6}" x2="${s.arrow[0]}" y2="${s.arrow[2]}"/>`;xs.push(s.arrow[0]-5,s.arrow[0]+5);ys.push(s.arrow[1],s.arrow[2]+8)}
+  const minX=Math.min.apply(null,xs)-4,maxX=Math.max.apply(null,xs)+4;
+  const minY=Math.min.apply(null,ys)-4,maxY=Math.max.apply(null,ys)+4;
+  const side=Math.max(maxX-minX,maxY-minY);
+  const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+  return SVG(inner,`${(cx-side/2).toFixed(1)} ${(cy-side/2).toFixed(1)} ${side.toFixed(1)} ${side.toFixed(1)}`);
+}
+const S_=(head,torso,arms,legs,extra)=>skel(Object.assign({head:head,torso:torso,arms:arms,legs:legs},extra||{}));
+const POSES={
+  wallhs:()=>S_([64,72],[[64,66],[64,42]],[[[64,66],[58,78],[56,88]],[[64,66],[70,78],[72,88]]],[[[64,42],[66,28],[68,16]],[[64,42],[74,32],[78,20]]],{ground:false,wall:80}),
+  freehs:()=>S_([50,72],[[50,66],[50,40]],[[[50,66],[44,78],[42,88]],[[50,66],[56,78],[58,88]]],[[[50,40],[48,26],[46,12]],[[50,40],[54,26],[56,12]]],{ground:false}),
+  hspuneg:()=>S_([50,80],[[50,74],[54,50]],[[[50,74],[42,82],[40,90]],[[50,74],[58,82],[60,90]]],[[[54,50],[50,34],[46,18]],[[54,50],[60,34],[64,18]]],{ground:false,wall:80}),
+  pike:()=>S_([50,74],[[50,68],[50,50]],[[[50,68],[44,80],[42,90]],[[50,68],[56,80],[58,90]]],[[[50,50],[32,32],[24,18]],[[50,50],[68,32],[76,18]]],{ground:false}),
+  pushup:()=>S_([26,66],[[32,66],[64,58]],[[[32,66],[28,80],[26,90]],[[36,66],[34,80],[32,90]]],[[[64,58],[78,70],[84,88]],[[64,60],[80,76],[86,90]]],{ground:false}),
+  pseudo:()=>S_([26,66],[[32,66],[64,58]],[[[44,62],[42,76],[40,88]],[[48,61],[46,76],[44,88]]],[[[64,58],[78,70],[84,88]],[[64,60],[80,76],[86,90]]],{ground:false}),
+  hollow:()=>S_([16,64],[[22,64],[54,72]],[[[22,64],[12,54],[8,44]],[[26,66],[18,58],[14,48]]],[[[54,72],[76,60],[88,50]],[[54,74],[78,68],[90,62]]],{ground:false}),
+  scap:()=>S_([50,34],[[50,40],[50,62]],[[[50,40],[46,26],[45,14]],[[50,40],[54,26],[55,14]]],[[[50,62],[46,76],[44,90]],[[50,62],[54,76],[56,90]]],{ground:false,bar:14}),
+  explpull:()=>S_([50,32],[[50,38],[50,60]],[[[50,38],[40,28],[42,14]],[[50,38],[60,28],[58,14]]],[[[50,60],[46,76],[44,90]],[[50,60],[54,76],[56,90]]],{ground:false,bar:14}),
+  mutrans:()=>S_([56,34],[[50,36],[60,46]],[[[50,36],[42,26],[40,18]],[[50,36],[50,24],[52,18]]],[[[60,46],[72,60],[76,78]],[[60,46],[70,62],[72,80]]],{ground:false,bar:18}),
+  chin:()=>S_([50,30],[[50,36],[50,60]],[[[50,36],[44,24],[45,14]],[[50,36],[56,24],[55,14]]],[[[50,60],[46,76],[44,90]],[[50,60],[54,76],[56,90]]],{ground:false,bar:14}),
+  hangleg:()=>S_([50,32],[[50,38],[50,58]],[[[50,38],[46,26],[45,14]],[[50,38],[54,26],[55,14]]],[[[50,58],[68,46],[80,40]],[[50,58],[70,54],[82,50]]],{ground:false,bar:14}),
+  mu:()=>S_([62,32],[[52,40],[62,46]],[[[52,40],[44,30],[42,22]],[[52,40],[54,28],[56,22]]],[[[62,46],[74,58],[78,76]],[[62,46],[70,62],[74,80]]],{ground:false,bar:22}),
+  pullup:()=>S_([50,30],[[50,36],[50,58]],[[[50,36],[40,26],[42,14]],[[50,36],[60,26],[58,14]]],[[[50,58],[46,76],[44,90]],[[50,58],[54,76],[56,90]]],{ground:false,bar:14}),
+  split:()=>S_([50,22],[[50,30],[50,56]],[[[50,32],[38,42],[32,52]],[[50,32],[62,42],[66,52]]],[[[50,56],[64,70],[62,90]],[[50,56],[38,68],[24,86]]],{ground:true}),
+  jump:()=>S_([50,26],[[50,34],[50,56]],[[[50,36],[36,24],[32,12]],[[50,36],[64,24],[68,12]]],[[[50,56],[38,68],[44,84]],[[50,56],[62,68],[56,84]]],{ground:true,arrow:[22,62,42]}),
+  shrimp:()=>S_([46,22],[[46,32],[42,58]],[[[46,32],[30,40],[16,46]],[[46,32],[40,46],[34,58]]],[[[42,58],[30,74],[26,90]],[[42,58],[58,70],[60,88]]],{wall:14}),
+  glute:()=>S_([14,66],[[28,76],[52,58]],[[[28,78],[20,86],[18,92]],[[32,78],[26,86],[24,92]]],[[[52,58],[58,76],[56,92]],[[52,58],[74,44],[90,30]]],{ground:true}),
+  calf:()=>S_([50,20],[[50,28],[50,54]],[[[50,30],[42,42],[40,54]],[[50,30],[58,42],[60,54]]],[[[50,54],[48,68],[46,74]],[[50,54],[58,64],[62,70]]],{ground:false,step:[28,74,64]}),
+  lsit:()=>S_([46,40],[[46,48],[46,76]],[[[46,52],[38,70],[38,88]],[[46,52],[54,70],[54,88]]],[[[46,76],[68,74],[88,72]],[[46,76],[70,78],[90,78]]],{ground:true}),
+  sideplank:()=>S_([16,50],[[28,60],[66,60]],[[[28,60],[26,76],[24,90]],[[30,58],[42,58],[52,60]]],[[[66,60],[80,74],[82,90]],[[66,60],[82,76],[86,90]]],{ground:true}),
+  tuckfl:()=>S_([40,28],[[42,34],[40,52]],[[[42,34],[38,22],[38,12]],[[42,34],[48,22],[50,12]]],[[[40,52],[62,56],[58,70]],[[40,52],[64,62],[56,74]]],{ground:false,bar:12}),
+  lean:()=>S_([78,40],[[60,64],[76,44]],[[[60,64],[56,76],[54,88]],[[62,62],[64,74],[62,86]]],[[[60,64],[48,76],[42,90]],[[60,64],[52,78],[48,90]]],{ground:true})
+};
+const POSEMOTION={
+  pullup:'pull',chin:'pull',explpull:'pull',scap:'pull',hangleg:'legs',mu:'pull',mutrans:'pull',
+  pushup:'push',pseudo:'push',pike:'push',hspuneg:'push',wallhs:'balance',freehs:'balance',
+  split:'squat',jump:'squat',shrimp:'squat',glute:'bridge',calf:'calf',lsit:'hold',sideplank:'hold',
+  tuckfl:'hold',lean:'hold',hollow:'hold'
+};
+function poseOf(k){
+  if(!POSES[k])return '';
+  const svg=POSES[k](),type=POSEMOTION[k]||'hold';
+  const labels={pull:'حرکت کشش',push:'حرکت فشار',squat:'حرکت پا',bridge:'پل باسن',calf:'ساق پا',balance:'تعادل',hold:'حفظ وضعیت'};
+  return `<div class="posepanel"><div class="posetitle"><span class="poselive"></span>${labels[type]||'نمای حرکت'}<span class="poseloop">نمایش چرخه‌ای</span></div><div class="poseart">${svg.replace('<svg ',`<svg data-motion="${type}" `)}</div></div>`;
+}
+
+/* ---------- دسته‌بندی عضلات و تعادل بدن ---------- */
+const CAT={push:'فشار',pull:'کشش',core:'مرکز بدن',legs:'پا'};
+const EXCAT={wallhs:'push',pike:'push',hspuneg:'push',pseudo:'push',hollow:'core',scap:'pull',explpull:'pull',mutrans:'pull',chin:'pull',hangleg:'core',split:'legs',jump:'legs',shrimp:'legs',glute:'legs',calf:'legs',lsit:'core',sideplank:'core',freehs:'push',mu:'pull',pullup:'pull',pushup:'push',tuckfl:'pull',lean:'push'};
+const TARGET={push:26,pull:26,core:16,legs:13};
+function setsOf(sr){const m=String(sr).match(/(\d+)\s*[×x*]/);return m?+m[1]:1}
+function balance(){
+  const el=$('#bal');if(!el)return;
+  const tot={push:0,pull:0,core:0,legs:0},dn={push:0,pull:0,core:0,legs:0};
+  const st={push:0,pull:0,core:0,legs:0},dst={push:0,pull:0,core:0,legs:0};
+  P.forEach(pp=>pp.x.forEach(a=>{
+    const c=EXCAT[a[0]];if(!c)return;
+    tot[c]++;st[c]+=setsOf(a[1]);
+    if(done[wk+'|'+pp.id+'|'+a[0]]){dn[c]++;dst[c]+=setsOf(a[1])}
+  }));
+  const mx=Math.max.apply(null,Object.keys(tot).map(k=>tot[k]))||1;
+  let h='';
+  ['push','pull','core','legs'].forEach(c=>{
+    const w=Math.round(tot[c]/mx*100);
+    h+=`<div class="balrow"><span class="balk">${CAT[c]}</span><div class="balbar"><i class="b${c[0]}" style="width:${w}%"></i></div><span class="balp">${fa(dn[c])}/${fa(tot[c])}</span></div>`;
+  });
+  const ratio=(st.push||1)/(st.pull||1);
+  let warn='';
+  if(ratio>1.4)warn+=`<div class="balwarn">⚖️ <b>فشار بیشتر از کشش:</b> ${fa(Math.round(ratio*100))}٪ — برای تعادل شانه، کشش را بیشتر کن.</div>`;
+  else if(ratio<0.72)warn+=`<div class="balwarn">⚖️ <b>کشش بیشتر از فشار:</b> — فشار (پرس/دیپ) را بیشتر کن.</div>`;
+  if(st.legs<st.core)warn+=`<div class="balwarn">🦵 <b>پا کمتر از مرکز بدن:</b> پا (${fa(st.legs)} ست) کمتر از مرکز (${fa(st.core)} ست) است.</div>`;
+  set(el,h+warn+`<p class="hintc">نسبت ست‌های این هفته: فشار ${fa(st.push)} · کشش ${fa(st.pull)} · مرکز ${fa(st.core)} · پا ${fa(st.legs)}. عدد کنار هر نوار = حرکت‌های انجام‌شده از کل.</p>`);
+}
+
+/* ---------- تاریخچه هر حرکت ---------- */
+function dateOfTick(id){
+  const q=String(id).split('|'),wid=q[0],dayId=q[1];
+  const st=weekStart(new Date(wid+'T00:00:00'));
+  const i=P.findIndex(x=>x.id===dayId);
+  const off=[0,2,4,6][i>=0?i:0];
+  const d=new Date(st);d.setDate(d.getDate()+off);
+  return keyOf(d);
+}
+function histAdd(exKey,dateISO){
+  if(!hist[exKey])hist[exKey]=[];
+  if(hist[exKey].indexOf(dateISO)<0){hist[exKey].push(dateISO);hist[exKey].sort();S.set('hist',hist)}
+}
+function histOf(exKey){
+  const a=hist[exKey]||[];if(!a.length)return null;
+  const today=new Date(),cut=new Date();cut.setDate(cut.getDate()-30);
+  const cutK=keyOf(cut);
+  const last30=a.filter(d=>d>=cutK).length;
+  const wkCount={};
+  a.forEach(d=>{const w=keyOf(weekStart(new Date(d+'T00:00:00')));wkCount[w]=(wkCount[w]||0)+1});
+  const weeks=Object.keys(wkCount).sort().slice(-8);
+  const mx=Math.max.apply(null,weeks.map(w=>wkCount[w]).concat([1]));
+  const bars=weeks.map(w=>`<i class="${w===weeks[weeks.length-1]?'on':''}" style="height:${Math.max(10,Math.round(wkCount[w]/mx*100))}%" title="${fa(wkCount[w])} حرکت"></i>`).join('');
+  return {total:a.length,last30,last:a[a.length-1],bars};
+}
+function histBlock(exKey){
+  const h=histOf(exKey);
+  if(!h)return `<div class="hintc">هنوز این حرکت رو تیک نزدی — اولین تیک، تاریخچه‌اش رو میسازه.</div>`;
+  const dd=h.last.split('-');
+  return `<div class="exhist"><div><b>${fa(h.total)}</b><span>کل انجام</span></div><div><b>${fa(h.last30)}</b><span>۳۰ روز اخیر</span></div><div><b>${fa(dd[2])}/${fa(dd[1])}</b><span>آخرین بار</span></div></div>
+<div class="minibar">${h.bars}</div><p class="hintc">هر ستون = یک هفته (تعداد حرکت‌های انجام‌شده)</p>`;
+}
+
+/* ---------- چک‌این آمادگی ---------- */
+const CKQ=[['s','خواب','😴 خوب','😐 نصفه','😵 بد'],['p','درد عضلانی','💪 ندارم','🩹 کمی','🤕 زیاد'],['e','انرژی','⚡ بالا','🙂 متوسط','🪫 کم']];
+function ckScore(){const c=cks[cks.length-1];if(!c)return null;return (c.s>=3?1:0)+(c.p<=1?1:0)+(c.e>=3?1:0)}
+function ckAdvice(sc){
+  if(sc===null)return '';
+  if(sc>=3)return ['✅ آماده‌ای — جلسه کامل', 'حس بدنت خوبه. حجم کامل برنامه رو اجرا کن.'];
+  if(sc===2)return ['👍 تقریباً آماده', 'ست‌های اول رو با ۸۰٪ شدت بزن و بعدش عادی ادامه بده.'];
+  if(sc===1)return ['⚠️ امروز سبک', 'نصف حجم: ۲ ست به‌جای ۳-۴ ست. کیفیت مهم‌تر از تعداده.'];
+  return ['🛌 استراحت کن', 'بدنت خسته‌ست. امروز استراحت فعال (پیاده‌روی، کشش سبک) بهتره.'];
+}
+function ckUI(){
+  const el=$('#ckin');if(!el)return;
+  const c=cks[cks.length-1];
+  let h='';
+  CKQ.forEach((q,i)=>{
+    const cur=c?c[q[0]]:0;
+    h+=`<div class="ckrow"><span>${q[1]}</span><div class="ckopts">${[1,2,3].map(v=>`<button class="ckopt${cur===v?' on':''}" data-ck="${q[0]}" data-v="${v}" aria-label="${q[1]}: ${q[2+(v-1)]}" title="${q[2+(v-1)]}"><span>${q[2+(v-1)]}</span></button>`).join('')}</div></div>`;
+  });
+  const a=ckAdvice(c?ckScore():null);
+  if(a)h+=`<div class="ckres"><b>${a[0]}</b>${a[1]}</div>`;
+  else h+=`<p class="hintc">سه تا دکمه رو انتخاب کن تا بگم امروز چه حجمی بزنی.</p>`;
+  set(el,h);
+}
+function ckSet(k,v){
+  const ds=new Date().toLocaleDateString('en-GB');
+  let c=cks.find(x=>x.t===ds);
+  if(!c){c={t:ds,ts:Date.now(),s:0,p:0,e:0};cks.push(c)}
+  c[k]=v;cks[cks.length-1]=c;S.set('cks',cks);ckUI();
+}
+
+/* ---------- حال و هوای جلسات ---------- */
+const MOODS=[['😄','عالی'],['🙂','خوب'],['😐','معمولی'],['😕','خسته'],['😫','خیلی بد']];
+function moodUI(){
+  const el=$('#mood');if(!el)return;
+  const ds=new Date().toLocaleDateString('en-GB');
+  const cur=moods.find(m=>m.t===ds);
+  let h=`<div class="moodrow">${MOODS.map(m=>`<button class="moodbtn${cur&&cur.m===m[0]?' on':''}" data-mood="${m[0]}" aria-label="${m[1]}" title="${m[1]}">${m[0]}</button>`).join('')}</div>`;
+  if(cur)h+=`<p class="hintc">حس امروز: <b>${MOODS.find(m=>m[0]===cur.m)[1]}</b> — ثبت شد ✅</p>`;
+  else h+=`<p class="hintc">بعد از تمرین، حس و حالت رو ثبت کن تا الگوهای خودت رو ببینی.</p>`;
+  if(moods.length>1){
+    const last8=moods.slice(-8);
+    h+=`<div class="minibar" style="height:34px">${last8.map(m=>`<i class="on" style="height:${30+Math.round((MOODS.findIndex(x=>x[0]===m.m)+1)/MOODS.length*70)}%" title="${m.t}"></i>`).join('')}</div>`;
+    h+=`<p class="hintc">${moods.length} جلسه ثبت شده — جدیدترین سمت راست.</p>`;
+  }
+  set(el,h);
+}
+function moodSet(m){
+  const ds=new Date().toLocaleDateString('en-GB');
+  const i=moods.findIndex(x=>x.t===ds);
+  if(i>=0)moods.splice(i,1);
+  moods.push({t:ds,m:m,ts:Date.now()});moods.sort((a,b)=>a.ts-b.ts);
+  if(moods.length>400)moods=moods.slice(-400);
+  S.set('moods',moods);moodUI();toast('حس جلسه ثبت شد');
+}
+
+/* ---------- نقشه حرارتی ۴ هفته ---------- */
+function heat(){
+  const el=$('#heat');if(!el)return;
+  const today=new Date();today.setHours(0,0,0,0);
+  const days={};Object.keys(hist).forEach(k=>hist[k].forEach(d=>{days[d]=(days[d]||0)+1}));
+  const cells=[];const start=new Date(today);start.setDate(today.getDate()-27);
+  for(let i=0;i<28;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);
+    const k=keyOf(d),c=days[k]||0;
+    const lv=c===0?0:c===1?1:c===2?2:c===3?3:4;
+    cells.push(`<div class="heati l${lv}${k===keyOf(today)?' wn':''}" title="${fa(k)} · ${fa(c)} حرکت">${d.getDate()}</div>`);
+  }
+  set(el,`<div class="heathd"><span>۴ هفته گذشته</span><span>امروز: ${fa(keyOf(today))}</span></div><div class="heat">${cells.join('')}</div>
+<div class="heatlg"><span>کم</span><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>زیاد</span></div>
+<p class="hintc">هر خانه یک روز — رنگ پررنگ‌تر یعنی تمرین بیشتر. حلقه سبز = امروز.</p>`);
+}
+
+/* ---------- برگشت (Undo) ---------- */
+let undoT=0,undoSnap=null;
+function showUndo(snap,msg){
+  undoSnap=snap;
+  const el=$('#undo');if(!el)return;
+  set(el,`<div class="undobar"><span class="ut">${msg}</span><button class="ub" id="ub">برگشت</button></div>`);
+  clearTimeout(undoT);undoT=setTimeout(()=>{set(el,'');undoSnap=null},10000);
+}
+function doUndo(){
+  if(!undoSnap)return;
+  done=JSON.parse(undoSnap);S.set('done',done);
+  set($('#undo'),'');undoSnap=null;
+  plan();reveal($('#plan'));dash();toast('تیک‌ها برگشت ✅');
+}
+/* ---------- تنظیمات ---------- */
+function settingsHTML(){
+  const cur=S.get('pal','aurora');
+  const sw=Object.keys(PALS).map(k=>`<button class="swbtn${k===cur?' on':''}" data-pal2="${k}" aria-pressed="${k===cur}" style="--sa:${PALS[k].a};--sb:${PALS[k].b}"><i></i><span>${PALS[k].n}</span></button>`).join('');
+  return `<div class="grab"></div><button class="x" id="cl">بستن</button><h3>تنظیمات</h3>
+<div class="l">رنگ برنامه</div><div class="sws">${sw}</div>
+<div class="l">حالت نمایش</div>
+<div class="ckopts" style="margin-top:6px">${['auto','light','dark'].map(m=>`<button class="ckopt" data-thm="${m}" style="width:auto;padding:0 14px;font-size:.8rem;font-weight:800;font-family:Vazirmatn,sans-serif" title="${THN[m]}">${THN[m]}${mode===m?' ✓':''}</button>`).join('')}</div>
+<div class="l">استراحت هوشمند</div>
+<label class="row"><span>شروع خودکار تایمر استراحت با تیک زدن حرکت</span><input type="checkbox" class="swt" id="tAut" ${autoT?'checked':''}></label>
+<label class="row"><span>صدای پایان استراحت</span><input type="checkbox" class="swt" id="tSnd" ${snd?'checked':''}></label>
+<div class="l">داده‌ها</div>
+<div class="dbts"><button class="btn inline" id="bBk">⬇ پشتیبان JSON</button><button class="btn inline" id="bRs">⬆ بازیابی</button><button class="btn inline" id="bCsv">CSV اکسل</button><button class="btn inline" id="prt">🖨 چاپ برنامه</button></div>
+<input type="file" id="rstf" accept=".json,application/json" hidden>
+<p class="hintc">پشتیبان شامل رکوردها، تیک‌ها، وزن، آمار جلسات و تنظیمات است — هر چند وقت یک‌بار بگیرش!</p>`;
+}
+function openSettings(){openM(settingsHTML())}
+function dl(name,text,type){
+  try{
+    const b=new Blob([text],{type:type||'application/json;charset=utf-8'});
+    const u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(()=>{try{URL.revokeObjectURL(u)}catch(e){};a.remove()},500);return true;
+  }catch(e){return false}
+}
+function backup(){
+  const d=new Date();
+  const data={app:'calisthenics',v:4,at:d.toISOString(),done,log,wt,sess,hist,moods,cks,mode:S.get('mode','auto'),pal:S.get('pal','aurora'),st:S.get('st',0),autoT,snd};
+  if(dl('calisthenics-backup-'+d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())+'.json',JSON.stringify(data,null,1)))toast('پشتیبان دانلود شد ⬇');
+}
+function csv(){
+  const wmap={};wt.forEach(e=>{wmap[e.t]=e.v});
+  let s='\ufeffDate,Pull-Up,Push-Up,Handstand(s),Muscle-Up,Weight(kg)\n';
+  log.forEach(e=>{s+=[e.t,(+e.a||0),(+e.b||0),(+e.c||0),(+e.d||0),(wmap[e.t]!==undefined?wmap[e.t]:'')].join(',')+'\n'});
+  if(dl('calisthenics-history.csv',s,'text/csv;charset=utf-8'))toast('خروجی CSV آماده شد ⬇');
+}
+function restoreFrom(text){
+  let d=null;try{d=JSON.parse(text)}catch(e){}
+  if(!d||typeof d!=='object'||(!d.done&&!d.log)){toast('این فایل پشتیبان معتبر نیست',true);return}
+  window.__rst=d;
+  openM(`<div class="grab"></div><button class="x" id="cl">بستن</button><h3>بازیابی پشتیبان</h3><p>همه داده‌های فعلی (تیک‌ها، رکوردها، وزن و آمار) با فایل پشتیبان جایگزین می‌شوند. مطمئنی؟</p><div class="dbts"><button class="btn inline" id="rOk">بله، بازیابی کن</button><button class="btn inline ghost" id="rNo">لغو</button></div>`);
+}
+function doRestore(){
+  const d=window.__rst;if(!d)return;
+  try{
+    S.set('done',d.done&&typeof d.done==='object'?d.done:{});
+    S.set('log',Array.isArray(d.log)?d.log.slice().sort((x,y)=>dnum(x.t)-dnum(y.t)):[]);
+    if(Array.isArray(d.wt)){d.wt.sort((a,b)=>dnum(a.t)-dnum(b.t));S.set('wt',d.wt)}
+    if(Array.isArray(d.sess))S.set('sess',d.sess);
+    if(d.hist&&typeof d.hist==='object')S.set('hist',d.hist);
+    if(Array.isArray(d.moods))S.set('moods',d.moods);
+    if(Array.isArray(d.cks))S.set('cks',d.cks);
+    if(d.mode)S.set('mode',d.mode);
+    if(d.pal)S.set('pal',d.pal);
+    if(d.st)S.set('st',d.st);
+    if(d.autoT!==undefined)S.set('autoT',d.autoT);
+    if(d.snd!==undefined)S.set('snd',d.snd);
+    S.set('wk2',1);
+    toast('بازیابی شد — در حال بارگذاری...');
+    setTimeout(()=>location.reload(),800);
+  }catch(e){toast('بازیابی ناموفق بود',true)}
+}
+
+/* ---------- یادآورها (دلاد / خستگی) ---------- */
+function banners(){
+  const el=$('#bans');if(!el)return;
+  let h='';
+  const sk=S.get('st',0);
+  if(sk){
+    const w0=weekStart(new Date()),w1=weekStart(new Date(sk+'T00:00:00'));
+    const idx=Math.round((w0-w1)/(864e5*7))+1;
+    if(idx>0&&idx%4===0&&S.get('dd','')!==wk){
+      h+=`<div class="ban"><div class="bi">🔁</div><div class="bt"><b>هفته Deload (هفته ${fa(idx)})</b><span>طبق برنامه: ست‌ها ۲ تا و شدت ۶۰٪ — این هفته سبک تمرین کن و ریکاوری بده.</span></div><button class="bx" data-dis="dd" aria-label="بستن">×</button></div>`;
+    }
+  }
+  if(log.length>=3&&S.get('fd','')!==keyOf(new Date())){
+    const l1=log[log.length-3],l2=log[log.length-2],l3=log[log.length-1];
+    const nm={a:'بارفیکس',b:'پوش‌آپ',c:'هندستند',d:'ماسل‌آپ'};
+    const hit=['a','b','c','d'].filter(k=>{const v1=+l1[k]||0,v2=+l2[k]||0,v3=+l3[k]||0;return v1>0&&v2<v1&&v3<v2});
+    if(hit.length){
+      h+=`<div class="ban warn"><div class="bi">⚠️</div><div class="bt"><b>افت تکرار در دو جلسه پشت‌سرهم: ${hit.map(k=>nm[k]).join('، ')}</b><span>طبق بخش ریکاوری: یک روز استراحت اضافه کن و حجم را نصف کن.</span></div><button class="bx" data-dis="fd" aria-label="بستن">×</button></div>`;
+    }
+  }
+  set(el,h);
+}
+
+/* ---------- آمار ---------- */
+function stats(){
+  const el=$('#stt');if(!el)return;
+  const setw={};sess.forEach(s=>{setw[keyOf(weekStart(new Date(s.t+'T00:00:00')))]=1});
+  let w=weekStart(new Date()),streak=0;
+  if(!setw[keyOf(w)])w.setDate(w.getDate()-7);
+  while(setw[keyOf(w)]){streak++;w.setDate(w.getDate()-7)}
+  let wd=0;P.forEach(pp=>{if(pp.x.every(a=>done[wk+'|'+pp.id+'|'+a[0]]))wd++});
+  set(el,`<div class="tile"><div class="k">🔥 هفته پیاپی</div><div class="v" data-num="${streak}">${streak}</div></div><div class="tile"><div class="k">جلسه کامل</div><div class="v" data-num="${sess.length}">${sess.length}</div></div><div class="tile"><div class="k">جلسه این هفته</div><div class="v">${fa(wd)}/${fa(P.length)}</div></div>`);
+  animNums(el);
+}
+
+/* ---------- وزن بدن ---------- */
+function saveWt(){
+  const f=$('#fw');if(!f)return;
+  const v=Math.round((+f.value||0)*10)/10;
+  if(!(v>=20&&v<=300)){toast('وزن معتبر بین ۲۰ تا ۳۰۰ کیلوگرم وارد کن',true);f.focus();return}
+  const ds=new Date().toLocaleDateString('en-GB');
+  const i=wt.findIndex(x=>x.t===ds);
+  const rec={t:ds,ts:Date.now(),v:v};
+  if(i>=0)wt[i]=rec;else wt.push(rec);
+  wt.sort((a,b)=>dnum(a.t)-dnum(b.t));
+  if(wt.length>500)wt=wt.slice(-500);
+  S.set('wt',wt);f.value='';
+  renderWt();dash();
+  toast('وزن ثبت شد — '+fa(String(v).replace('.','٫'))+' کیلوگرم');
+}
+function renderWt(){
+  const el=$('#wtv');if(!el)return;
+  if(!wt.length){set(el,'<p class="hintc">وزنت رو ثبت کن تا روند تغییرش رو اینجا ببینی.</p>');return}
+  const last=wt[wt.length-1],first=wt[0],dv=Math.round((last.v-first.v)*10)/10;
+  const dvs=(dv>0?'+':dv<0?'−':'')+fa(String(Math.abs(dv)).replace('.','٫'));
+  let spark='';
+  if(wt.length>=2){
+    const pts=wt.slice(-12),W=300,H=54,P2=8;
+    const mn=Math.min.apply(null,pts.map(pp=>pp.v)),mx=Math.max.apply(null,pts.map(pp=>pp.v)),span=(mx-mn)||1;
+    const X=i=>P2+i*(W-P2*2)/(pts.length-1);
+    const Y=v=>H-P2-((v-mn)/span)*(H-P2*2);
+    const path=pts.map((pp,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(pp.v).toFixed(1)).join(' ');
+    spark=`<div class="chbox spk"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="روند وزن بدن"><path class="linea" d="${path}"/><circle class="dota" cx="${X(pts.length-1).toFixed(1)}" cy="${Y(pts[pts.length-1].v).toFixed(1)}" r="3.6"/></svg></div>`;
+  }
+  set(el,`<div class="wnow"><b>${fa(String(last.v).replace('.','٫'))}</b><i>kg</i><span class="wdl ${dv<0?'down':dv>0?'up':''}">${wt.length>1?dvs+' kg از شروع':''}</span></div>`+spark);
+}
+
+/* ---------- حالت تمرین ---------- */
+let woOpen=false,woDay=null,woIdx=0,woT0=0,woIv=0,woHoldEnd=0,wl=null,woWasDone=false,woLastT=0;
+function curEx(){return woDay?woDay.x[woIdx]:null}
+function woHTML(pp){
+  return `<div class="wobs">
+<div class="wohead"><button class="wocl" data-w="close" aria-label="بستن حالت تمرین">✕</button>
+<div class="wotl"><b>${pp.d} · ${pp.f}</b><span id="wotime">00:00</span><span class="wok">فاصله = انجام شد · → قبلی · ← بعدی</span></div>
+<span class="woc" id="wostat">0/0</span></div>
+<div class="wobar"><i id="wofill"></i></div>
+<div class="wobody"><div id="wocard"></div>
+<div id="worest"><div class="wok">استراحت</div><output id="woto">00:00</output><div class="worb"><i id="worb"></i></div><div id="wonextx"></div><button class="btn" data-w="skip">پایان استراحت</button></div>
+</div>
+<div class="wofoot"><button data-w="prev" id="woprev">قبلی ›</button><button data-w="next" id="wonext">‹ بعدی</button></div>
+</div>`;
+}
+async function wlOn(){try{if('wakeLock' in navigator&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function wlOff(){try{if(wl){wl.release();wl=null}}catch(e){}}
+function woTick(){if(!woOpen)return;const o=$('#wotime');if(o)o.textContent=fmt(Math.floor((Date.now()-woT0)/1000))}
+function openWO(id){
+  if(woOpen)return;
+  const pp=P.find(x=>x.id===id);if(!pp)return;
+  woDay=pp;woOpen=true;woHoldEnd=0;
+  const first=pp.x.findIndex(a=>!done[wk+'|'+pp.id+'|'+a[0]]);
+  woIdx=first<0?0:first;
+  woWasDone=first<0;
+  woT0=Date.now();
+  const el=$('#wo');el.innerHTML=woHTML(pp);el.classList.remove('rest','end');el.classList.add('on');
+  document.body.classList.add('lock','womo');
+  woRender();
+  clearInterval(woIv);woIv=setInterval(woTick,1000);woTick();
+  wlOn();
+  woSyncRest();
+}
+function closeWO(){
+  if(!woOpen)return;
+  woOpen=false;woDay=null;
+  const el=$('#wo');el.classList.remove('on','rest','end');
+  document.body.classList.remove('lock','womo');
+  clearInterval(woIv);woIv=0;
+  wlOff();
+  revealCheck();
+}
+function woSyncRest(){
+  const el=$('#wo');if(!el||!woOpen)return;
+  const on=!!iv||!!woHoldEnd;
+  el.classList.toggle('rest',on);
+  if(on){
+    const o=$('#woto');if(o)o.textContent=fmt(Math.max(left,0));
+    const wb=$('#worb');if(wb)wb.style.width=(tt?Math.max(left,0)/tt*100:0)+'%';
+  }
+  const nx=$('#wonextx');
+  if(nx){
+    let kk=null,sr=null;
+    for(let i=0;i<woDay.x.length;i++){const j=(woIdx+i)%woDay.x.length,a=woDay.x[j];if(!done[wk+'|'+woDay.id+'|'+a[0]]){kk=a[0];sr=a[1];break}}
+    nx.innerHTML=kk?('بعدی: <b>'+E[kk][0]+'</b> · '+sr):'همه حرکات انجام شده ✅';
+  }
+}
+function woRender(){
+  if(!woOpen||!woDay)return;
+  const el=$('#wo'),pp=woDay,tot=pp.x.length;
+  const dn=pp.x.filter(a=>done[wk+'|'+pp.id+'|'+a[0]]).length;
+  const st=$('#wostat');if(st)st.textContent=fa(dn)+'/'+fa(tot);
+  const fl=$('#wofill');if(fl)fl.style.width=(tot?dn/tot*100:0)+'%';
+  const foot=$('.wofoot');if(foot)foot.style.display='';
+  if(dn===tot){
+    stopTimer(true);woHoldEnd=0;
+    el.classList.add('end');
+    const secs=Math.floor((Date.now()-woT0)/1000);
+    const card=$('#wocard');
+    if(card)set(card,`<div class="wofin"><div class="wofem">🎉</div><b>جلسه تمام شد!</b><p>${fa(tot)} حرکت انجام شد · ${woWasDone?'این رو قبلاً کامل کرده بودی ✅':'زمان جلسه: '+fmt(Math.max(secs,1))}</p><div class="worow"><button class="btn" data-w="close">عالیه، بستن</button><button class="btn ghost" data-w="plan">دیدن برنامه</button></div></div>`);
+    if(foot)foot.style.display='none';
+    const fin=$('.wofin');
+    if(fin&&!RM)burst(fin,42,60,170,$('.wofem'));
+    return;
+  }
+  const a=pp.x[woIdx],k=a[0],sr=a[1],r=a[2],id=wk+'|'+pp.id+'|'+k,isDone=!!done[id];
+  const card=$('#wocard');
+  const pose=poseOf(k).replace(/<div class=\"posepanel\">[\s\S]*?<div class=\"poseart\">([\s\S]*?)<\/div><\/div>/,'$1');
+  if(card)set(card,`<button class="woex${isDone?' done':''}" data-w="info"><span class="woix">${String(woIdx+1).padStart(2,'0')} / ${String(tot).padStart(2,'0')}</span><b>${E[k][0]}</b><em>${E[k][1]}</em>${pose?`<span class="woz">${pose}</span>`:''}<span class="s">${sr}</span></button>
+<div class="worow"><button class="btn${isDone?' ghost':''}" data-w="done">${isDone?'✓ انجام شده — برداشتن تیک':'انجام شد ✓'}</button><button class="wosm" data-w="timer" aria-label="شروع استراحت ${r} ثانیه">⏱ ${r}s</button></div>`);
+  const pv=$('#woprev'),nx2=$('#wonext');
+  if(pv)pv.disabled=woIdx<=0;
+  if(nx2)nx2.disabled=woIdx>=tot-1;
+  woSyncRest();
+}
+function woAct(a){
+  if(!woOpen)return;
+  if(a==='close'){closeWO();return}
+  if(a==='prev'){if(woIdx>0){woIdx--;woRender()}return}
+  if(a==='next'){if(woIdx<woDay.x.length-1){woIdx++;woRender()}return}
+  if(a==='info'){const c=curEx();if(c)openM(exInfo(c[0]));return}
+  if(a==='timer'){const c=curEx();if(c)timer(c[2]);return}
+  if(a==='skip'){stopTimer(true);woHoldEnd=0;const el=$('#wo');if(el)el.classList.remove('end');woSyncRest();return}
+  if(a==='plan'){closeWO();switchTab('plan');return}
+  if(a==='done'){
+    const nowT=Date.now();
+    if(nowT-woLastT<350)return;
+    woLastT=nowT;
+    const pp=woDay,arr=pp.x,cur=arr[woIdx],id=wk+'|'+pp.id+'|'+cur[0];
+    const cb=document.querySelector('#d'+pp.id+' .ex input[data-id="'+id+'"]');
+    if(!cb){toast('برنامه در دسترس نیست',true);return}
+    cb.click();
+    if(done[id]){
+      let nx=-1;
+      for(let i=1;i<=arr.length;i++){const j=(woIdx+i)%arr.length;if(!done[wk+'|'+pp.id+'|'+arr[j][0]]){nx=j;break}}
+      if(nx>=0)woIdx=nx;
+    }
+    woRender();
+    return;
+  }
+}
+/* پیش‌پر کردن فرم رکورد وقتی تاریخ انتخاب‌شده رکورد دارد */
+function prefillDate(){
+  const d=$('#fd');if(!d)return;
+  const ds=isoToGB(d.value);
+  const idx=log.findIndex(x=>x.t===ds);
+  const note=$('#fnote');
+  if(idx>=0){
+    const e=log[idx];
+    [['f1',e.a],['f2',e.b],['f3',e.c],['f4',e.d]].forEach(tf=>{const el2=$('#'+tf[0]);if(el2)el2.value=tf[1]?String(tf[1]):''});
+    if(note){note.textContent='رکورد '+fa(ds)+' پیدا شد — با ثبت، ویرایش می‌شود.';note.classList.add('on')}
+  }else if(note){note.textContent='';note.classList.remove('on')}
+}
+(function(){const s=$('#set');if(s)s.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'})();
+
+
+/* ---------- تب‌ها ---------- */
+function switchTab(t,scroll){
+  $$('.tab').forEach(x=>{x.classList.remove('on');x.style.animation=''});
+  const sec=t&&document.getElementById(t);if(!sec)return;
+  sec.classList.add('on');
+  /* در حالت پرش به یک روز مشخص، انیمیشن ورودی تب را غیرفعال می‌کنیم تا اسکرول دقیق بنشیند */
+  if(scroll===false)sec.style.animation='none';
+  $$('nav button').forEach(x=>{if(x.dataset.t===t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+  pillMove(document.querySelector('nav button[aria-current="page"]'));
+  reveal(sec);
+  if(scroll!==false)window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+}
+
+/* ---------- رویدادها ---------- */
+let rbtT=0;
+document.addEventListener('click',e=>{
+const b=e.target.closest('button'),n=e.target.closest('.n');
+if(b&&b.closest('nav')){
+  switchTab(b.dataset.t);
+}
+else if(b&&b.id==='thm'){mode=mode==='auto'?'dark':mode==='dark'?'light':'auto';applyTh(mode,true);toast('نمایش: '+THN[mode])}
+else if(b&&b.id==='set'){openSettings()}
+else if(b&&b.dataset.wgo){openWO(b.dataset.wgo)}
+else if(b&&b.dataset.w){woAct(b.dataset.w)}
+else if(b&&b.dataset.dis){if(b.dataset.dis==='dd')S.set('dd',wk);else S.set('fd',keyOf(new Date()));banners()}
+else if(b&&b.dataset.pal2){applyPal(b.dataset.pal2);openM(settingsHTML());toast('رنگ برنامه: '+PALS[b.dataset.pal2].n)}
+else if(b&&b.id==='bBk'){backup()}
+else if(b&&b.id==='bRs'){const rf=$('#rstf');if(rf)rf.click()}
+else if(b&&b.id==='bCsv'){csv()}
+else if(b&&b.id==='rOk'){doRestore()}
+else if(b&&b.id==='rNo'){closeM()}
+else if(b&&b.id==='ws'){saveWt()}
+else if(b&&b.id==='ub'){doUndo()}
+else if(b&&b.dataset.ck){ckSet(b.dataset.ck,+b.dataset.v)}
+else if(b&&b.dataset.mood){moodSet(b.dataset.mood)}
+else if(b&&b.id==='prt'){closeM();switchTab('plan',false);window.print()}
+else if(b&&b.dataset.thm){mode=b.dataset.thm;applyTh(mode,true);openM(settingsHTML());toast('نمایش: '+THN[mode])}
+else if(b&&b.dataset.go){const go=b.dataset.go;switchTab('plan',false);requestAnimationFrame(()=>{const el=document.getElementById(go);if(el){el.style.transition='none';el.classList.add('in');el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});requestAnimationFrame(()=>{requestAnimationFrame(()=>{el.style.transition=''})});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700)}})}
+else if(b&&b.id==='rbt'){
+  if(b.classList.contains('arm')){clearTimeout(rbtT);const snap=JSON.stringify(done);done={};S.set('done',done);plan();reveal($('#plan'));dash();showUndo(snap,'تیک‌های این هفته پاک شد.');toast('تیک‌های هفته پاک شد — هفته نو مبارک!')}
+  else{b.classList.add('arm');b.textContent='مطمئنی؟ پاک شود';rbtT=setTimeout(()=>{const x=document.getElementById('rbt');if(x&&x.classList.contains('arm')){x.classList.remove('arm');x.textContent='ریست تیک‌ها'}},3000)}}
+else if(b&&b.dataset.del!==undefined&&b.dataset.del!==''){
+  const i=+b.dataset.del;
+  if(i>=0&&i<log.length){log.splice(i,1);S.set('log',log);prog();dash();toast('رکورد حذف شد')}}
+else if(b&&b.dataset.s){
+  if(b.classList.contains('on')&&iv){stopTimer(true)}
+  else timer(b.dataset.s)}
+else if(b&&b.id==='tx'){stopTimer(true)}
+else if(b&&b.id==='sv'){
+  const g=i=>($('#f'+i).value===''?0:Math.max(0,Math.min(9999,+$('#f'+i).value||0)));
+  const fdv=$('#fd');
+  const ds=(fdv&&fdv.value)?isoToGB(fdv.value):new Date().toLocaleDateString('en-GB');
+  if(!/^\d{2}\/\d{2}\/\d{4}$/.test(ds)){toast('تاریخ معتبر نیست',true);return}
+  const rec={t:ds,ts:Date.now(),a:g(1),b:g(2),c:g(3),d:g(4)};
+  if(!rec.a&&!rec.b&&!rec.c&&!rec.d){toast('اول حداقل یک مقدار را وارد کن',true);const f=$('#f1');if(f)f.focus();return}
+  const today0=new Date().toLocaleDateString('en-GB');
+  const idx=log.findIndex(x=>x.t===ds);
+  const pool=log.slice();if(idx>=0)pool.splice(idx,1);
+  const names={a:'Pull-Up',b:'Push-Up',c:'Handstand',d:'Muscle-Up'};
+  const prs=pool.length?['a','b','c','d'].filter(k=>rec[k]>0&&rec[k]>Math.max.apply(null,pool.map(x=>+x[k]||0))):[];
+  if(idx>=0)log[idx]=rec;else log.push(rec);
+  log.sort((x,y)=>dnum(x.t)-dnum(y.t));
+  if(log.length>400)log=log.slice(-400);
+  S.set('log',log);
+  ['f1','f2','f3','f4'].forEach(i=>{$('#'+i).value=''});
+  if(fdv)fdv.value=gbToIso(today0);
+  const note=$('#fnote');if(note){note.textContent='';note.classList.remove('on')}
+  prog();dash();
+  let msg=idx>=0?(ds===today0?'رکورد امروز به‌روزرسانی شد':'رکورد '+fa(ds)+' ویرایش شد'):(ds===today0?'رکورد امروز ثبت شد':'رکورد '+fa(ds)+' ثبت شد');
+  if(prs.length)msg='🏆 رکورد جدید — '+prs.map(k=>names[k]+': '+fa(rec[k])).join(' · ');
+  toast(msg);
+  const sv=$('#sv');
+  if(prs.length&&sv&&!RM){const card=sv.closest('.cd');if(card)burst(card,30,60,150,sv)}
+  if(sv&&!RM){sv.classList.remove('flash');void sv.offsetWidth;sv.classList.add('flash');setTimeout(()=>sv.classList.remove('flash'),1700)}}
+else if(n){openM(exInfo(n.dataset.k))}
+else if(e.target.id==='cl'||e.target.id==='md')closeM();
+});
+document.addEventListener('keydown',e=>{
+  const m=$('#md');
+  if(e.key==='Escape'){if(m.classList.contains('on')){closeM();return}if(woOpen){closeWO();return}return}
+  /* میان‌برهای حالت تمرین: فاصله = انجام شد، جهت‌ها = جابه‌جایی */
+  const tgt=e.target&&e.target.closest?e.target.closest('input,textarea,select'):null;
+  if(woOpen&&!m.classList.contains('on')&&!tgt){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();woAct('done');return}
+    if(e.key==='ArrowRight'){e.preventDefault();woAct('prev');return}
+    if(e.key==='ArrowLeft'){e.preventDefault();woAct('next');return}
+    if(e.key==='t'||e.key==='T'){e.preventDefault();woAct('timer');return}
+  }
+  const n=e.target.closest?e.target.closest('.n'):null;
+  if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();n.click();return}
+  if(e.key==='Enter'&&e.target.id&&/^f[1-4]$/.test(e.target.id)){const sv=$('#sv');if(sv)sv.click()}
+  if(e.key==='Tab'&&m.classList.contains('on')){
+    const f=$$('#mb button,#mb a,#mb input').filter(x=>x.offsetWidth||x.offsetHeight);
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+document.addEventListener('change',e=>{
+if(e.target.id==='rstf'){const f=e.target.files&&e.target.files[0];if(f){const rd=new FileReader();rd.onload=()=>restoreFrom(String(rd.result||''));rd.readAsText(f)}e.target.value='';return}
+if(e.target.id==='tAut'){autoT=e.target.checked?1:0;S.set('autoT',autoT);return}
+if(e.target.id==='tSnd'){snd=e.target.checked?1:0;S.set('snd',snd);return}
+if(e.target.id==='fd'){prefillDate();return}
+const cb=e.target.closest&&e.target.closest('input[data-id]');
+if(!cb)return;
+const id=cb.dataset.id;
+if(cb.checked)done[id]=true;else delete done[id];
+S.set('done',done);
+const row=cb.closest('.ex');row.classList.toggle('d',cb.checked);
+if(cb.checked){
+  burst(row,9,16,40);
+  histAdd(cb.dataset.k||String(id).split('|')[2],dateOfTick(id));
+  if(autoT){const r=restOf(id);if(r)timer(r)}
+}
+const day=cb.closest('.day');
+if(day){
+  const p=P.find(x=>'d'+x.id===day.id);
+  if(p){
+    const dn=p.x.filter(a=>done[wk+'|'+p.id+'|'+a[0]]).length,tot=p.x.length,pcv=tot?Math.round(dn/tot*100):0;
+    const c=day.querySelector('.dpc'),m=day.querySelector('.mini i');
+    if(c){c.textContent=dn+'/'+tot;bump(c)}
+    if(m)m.style.width=pcv+'%';
+    const all=dn===tot;
+    day.classList.toggle('done',all);
+    if(cb.checked&&all){
+      burst(day.querySelector('.dh')||day,20,50,120,day.querySelector('.bdg'));
+      toast(p.d+' تمام شد — آفرین!');
+      recordSession(p.id);
+    }
+  }
+}
+dash();
+if(woOpen)woRender();
+heat();
+});
+
+/* ---------- افکت‌های تعاملی ---------- */
+/* هاله دنبال‌کننده موس روی کارت‌ها */
+let spQ=0;
+if(!RM&&window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  window.addEventListener('pointermove',e=>{
+    const c=e.target&&e.target.closest?e.target.closest('.cd'):null;
+    if(!c||spQ)return;spQ=1;
+    const x=e.clientX,y=e.clientY;
+    requestAnimationFrame(()=>{
+      spQ=0;
+      const r=c.getBoundingClientRect();
+      c.style.setProperty('--mx',(x-r.left)+'px');
+      c.style.setProperty('--my',(y-r.top)+'px');
+    });
+  },{passive:true});
+}
+/* موج کلیک روی دکمه‌ها */
+if(!RM)document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest&&e.target.closest('button');
+  if(!b)return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*1.15;
+  const s=document.createElement('span');s.className='ripp';
+  s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';
+  s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),700);
+},{passive:true});
+
+/* ---------- نوار پیشرفت اسکرول + پیل تب ---------- */
+function pillMove(btn){
+  const p=document.querySelector('nav .pill');if(!p||!btn)return;
+  p.style.width=btn.offsetWidth+'px';
+  p.style.transform='translateX('+btn.offsetLeft+'px)';
+}
+let rafQ=0;
+function onScroll(){
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  const pr=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;
+  $('#sp').style.transform='scaleX('+pr.toFixed(4)+')';
+  document.documentElement.classList.toggle('scrolled',window.scrollY>10);
+  revealCheck();
+}
+window.addEventListener('scroll',()=>{if(!rafQ){rafQ=1;requestAnimationFrame(()=>{rafQ=0;onScroll()})}},{passive:true});
+window.addEventListener('resize',()=>{pillMove(document.querySelector('nav button[aria-current="page"]'));revealCheck()});
+/* ارتفاع تایمر برای جای توست */
+if(window.ResizeObserver){new ResizeObserver(()=>{document.documentElement.style.setProperty('--tmb',$('#tm').offsetHeight+'px')}).observe($('#tm'))}
+/* تغییر هفته و بازبینی کارت‌ها با بازگشت به برنامه */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkWeek();revealCheck()}});
+window.addEventListener('focus',()=>{checkWeek();revealCheck()});
+window.addEventListener('pageshow',revealCheck);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&woOpen)wlOn()});
+
+/* ---------- شروع ---------- */
+applyPal(S.get('pal','aurora'));
+if(!S.get('st',0))S.set('st',startKeyOf());
+const fdIn=$('#fd');if(fdIn)fdIn.value=gbToIso(new Date().toLocaleDateString('en-GB'));
+applyTh(mode);
+pruneDone();
+plan();dash();prog();renderWt();ckUI();heat();moodUI();balance();
+reveal(document);
+requestAnimationFrame(()=>{pillMove(document.querySelector('nav button[aria-current="page"]'));revealCheck()});
+onScroll();
+setTimeout(()=>{if(!RM)pillMove(document.querySelector('nav button[aria-current="page"]'));revealCheck()},320);
+setTimeout(revealCheck,1200);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{revealCheck();pillMove(document.querySelector('nav button[aria-current="page"]'))});
+</script>
+</body>
+</html>
